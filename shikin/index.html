@@ -543,6 +543,8 @@ M06: '市区町村長の認定が必要です（5号は指定業種で最近3か
 M13: '売掛先への通知はされません（2社間の仕組みです）。その代わり、債権譲渡登記を求められる場合があります。登記は法務局の記録に残ります。',
 M14: '売掛先の承諾が必要で、売掛先に通知されます。手数料は2社間より低い傾向ですが、取引先に知られたくない場合は2社間を選んでください。'
 };
+function ev(n, p){ try{ if(typeof gtag === 'function') gtag('event', n, p || {}); }catch(e){} }
+let _wizStarted = false;
 const FIN_CAUTION = ['M01','M02','M03'];
 const BAND_LO = {u100: 0, u500: 100, u3000: 500, over: 3000};
 const DOCS_COMMON = ['代表者の本人確認書類', '決算書または確定申告書（直近2期分）', '事業用口座の入出金明細（直近3〜4か月分）', '法人の場合：履歴事項全部証明書・印鑑証明書'];
@@ -598,6 +600,7 @@ const pb = document.getElementById('wiz-partial');
 if(pb) pb.style.display = Object.keys(EVAL).length? '': 'none';
 }
 function pick(key, val){
+if(!_wizStarted){ _wizStarted = true; ev('shindan_start'); }
 hist.push([stageIdx, qIdx]);
 ans[key] = val;
 if(key === 'cp' && val === 'none'){ delete ans.inv; delete ans.invdays;}
@@ -632,10 +635,10 @@ document.getElementById('wiz').style.display = 'block';
 document.getElementById('result').style.display = 'none';
 renderStep();
 }
-function restart(){ flowGen++; stageIdx = 0; qIdx = 0; branchTierNow = null; hist.length = 0; for(const k in ans) delete ans[k]; for(const k in EVAL) delete EVAL[k]; document.getElementById('wiz').style.display = 'block'; document.getElementById('result').style.display = 'none'; renderStep();}
+function restart(){ flowGen++; _wizStarted = false; stageIdx = 0; qIdx = 0; branchTierNow = null; hist.length = 0; for(const k in ans) delete ans[k]; for(const k in EVAL) delete EVAL[k]; document.getElementById('wiz').style.display = 'block'; document.getElementById('result').style.display = 'none'; renderStep();}
 let SHEET_DATA = null;
 function saveSheet(){ try{ sessionStorage.setItem('shikin_sheet', JSON.stringify(SHEET_DATA));}catch(e){}}
-function submitLead(){ saveSheet(); setTimeout(() => { location.href = 'sheet.html';}, 900); return true;}
+function submitLead(){ ev('sheet_submit'); saveSheet(); setTimeout(() => { location.href = 'sheet.html';}, 900); return true;}
 function svcOf(mid){
 const lo = BAND_LO[ans.amt] || 0;
 return SERVICES.filter(s => {
@@ -774,6 +777,7 @@ h += '</div></div>';
 return h;
 }
 function showResult(partial){
+ev(partial ? 'shindan_partial' : 'shindan_complete');
 const order = ['T1','T2','T3'];
 const shownByTier = {}; let totalShown = 0, totalA = 0;
 for(const t of order){
