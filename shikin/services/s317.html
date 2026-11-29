@@ -134,6 +134,11 @@ details.unfit p,details.faq p{font-size:14.5px;color:#33312D;padding-bottom:10px
 .stat b{display:block;font-size:32px;color:var(--primary);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15}
 .stat span{font-size:12.5px;color:var(--sub);letter-spacing:.05em}
 .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.sortbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}
+.sortbar input[type="search"]{flex:1 1 200px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+.sortbar .sb-label{font-size:13px;color:var(--sub)}
+.sortbar button{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;cursor:pointer;color:var(--ink)}
+.sortbar button.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
 table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
 th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 tr:last-child td{border-bottom:0}
@@ -328,7 +333,7 @@ footer.site .fname{font-weight:900;color:var(--primary);font-size:15px;letter-sp
 <div class="mpanel"><div class="mp-head"><span class="mp-title">メニュー</span><button class="mp-close" onclick="document.body.classList.remove('menu-open')">閉じる</button></div><nav><a href="../index.html#check" onclick="document.body.classList.remove('menu-open')">状態チェック<small>上位の手法から順に確認します</small></a><a href="../methods/index.html">手法ガイド<small>全24手法の仕組みと条件</small></a><a href="../articles/index.html#basics">基礎知識<small>仕組みの根幹を先に知る</small></a><a href="../articles/index.html#guides">状態別の記事<small>状況ごとの進め方</small></a><a href="../index.html#compare" onclick="document.body.classList.remove('menu-open')">サービスの比較<small>手法ごとの手数料と速さ</small></a><a href="../index.html#search" onclick="document.body.classList.remove('menu-open')">サービスを探す<small>331件から条件で絞る</small></a><a href="../about.html">運営者情報</a><a href="../privacy.html">プライバシーポリシー</a></nav></div>
 <article class="wrap">
 <p class="note"><a href="../index.html">トップ</a> ／ サービス ／ オンライン型ファクタリング協会（OFA）</p>
-<h1>オンライン型ファクタリング協会（OFA）</h1>
+<h1><img class="logo-img" src="../assets/logos/c226.png" alt="" loading="lazy">オンライン型ファクタリング協会（OFA）</h1>
 <p>一般社団法人オンライン型ファクタリング協会が提供するファクタリング（2社間）のサービスです。条件は公式の公表に基づき、確認日を付けています。</p>
 
 
