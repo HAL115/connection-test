@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <style>
 :root{
-  --primary:#14957F; --primary-deep:#0F7A68; --cta:#D97706; --cta-dark:#B45309; --gold:#F59E0B;
-  --ink:#182420; --sub:#5C6B66; --bg:#F3F9F7; --surface:#FFFFFF; --line:#E0ECE8; --chip:#E9F5F1;
+  --primary:#0E7C66; --primary-deep:#0A5C4B; --cta:#D96C06; --cta-dark:#B45309; --gold:#F59E0B;
+  --ink:#0B2E35; --sub:#4A5D63; --bg:#F2F7F5; --surface:#FFFFFF; --line:#D8E4DF; --chip:#E7F2EE;
   --shadow:0 1px 2px rgba(15,90,80,.04),0 10px 30px rgba(15,90,80,.07);
   --shadow-lg:0 2px 6px rgba(15,90,80,.05),0 20px 44px rgba(15,90,80,.13);
   --radius:16px;
@@ -25,7 +25,7 @@ header.site{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding-top:8px;padding-bottom:8px;max-width:1200px}
 .logo{font-weight:900;font-size:17px;color:var(--primary-deep);letter-spacing:.03em;line-height:1.35;min-width:0}
 .logo small{display:block;font-size:10px;color:var(--sub);font-weight:500;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hdr-cta{background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 20px;font-size:14px;letter-spacing:.04em;min-height:44px;display:inline-flex;align-items:center;transition:filter .2s;white-space:nowrap;flex:none;box-shadow:0 4px 14px rgba(217,119,6,.30)}
+.hdr-cta{background:linear-gradient(135deg,#F2760A,#FF9E3D);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 20px;font-size:14px;letter-spacing:.04em;min-height:44px;display:inline-flex;align-items:center;transition:filter .2s;white-space:nowrap;flex:none;box-shadow:0 4px 14px rgba(217,119,6,.30)}
 .hdr-cta:hover{filter:brightness(1.06)}
 .hdr-stats{display:none}
 @media(min-width:900px){.hdr-stats{display:flex;flex-direction:column;gap:1px;margin-right:auto;margin-left:22px;flex:none}
@@ -33,14 +33,14 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .hdr-stats span{font-size:11px;color:var(--sub);font-weight:700;letter-spacing:.05em;white-space:nowrap}
 .hdr-stats b{font-family:'Jost','Zen Kaku Gothic New',sans-serif;font-size:16px;font-weight:700;color:var(--cta);font-variant-numeric:tabular-nums}
 .hdr-stats b i{font-style:normal;font-size:11px;margin-left:1px}}
-.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#E9F5F1,#F3F9F7)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#EAF3F0,#F2F7F5)}
 .hero-in{position:relative;padding:52px 0 30px}
 .hero-grid{display:grid;gap:28px}
 @media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:start}}
 .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--primary-deep);margin:0 0 16px}
 .eyebrow.dark{color:var(--primary-deep)}
-.hero h1{font-size:clamp(30px,7.8vw,46px);line-height:1.34;font-weight:900;letter-spacing:.015em;margin:0 0 18px;color:var(--primary)}
-.hero h1 em{font-style:normal;color:var(--ink)}
+.hero h1{font-size:clamp(30px,7.8vw,46px);line-height:1.34;font-weight:900;letter-spacing:.015em;margin:0 0 18px;color:var(--ink)}
+.hero h1 em{font-style:normal;color:inherit;box-shadow:inset 0 -0.42em 0 #FFE1B8}
 .hero p.lead{font-size:16.5px;line-height:1.9;margin:0 0 26px;max-width:600px;color:var(--ink)}
 .hero p.lead mark{background:linear-gradient(transparent 62%,#FDE9BE 62%);color:inherit;padding:0 2px}
 .btn-hero2{display:flex;align-items:center;gap:14px;width:100%;max-width:520px;text-align:left;padding:16px 22px;border-radius:16px;box-sizing:border-box}
@@ -64,14 +64,14 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .rank-foot a{font-weight:700;color:var(--primary-deep);text-decoration:none;font-size:14.5px}
 .trust-row{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:center;margin:26px 0 0;font-size:13.5px;color:var(--sub)}
 .trust-row b{color:var(--ink)}
-.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px;background:var(--ink);border-radius:18px;padding:10px 22px}
 @media(min-width:760px){.hero-stats{grid-template-columns:repeat(4,1fr)}}
-.hstat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
-.hstat b{display:block;font-family:'Jost','Zen Kaku Gothic New',sans-serif;font-size:30px;font-weight:700;line-height:1.15;color:var(--primary-deep);font-variant-numeric:tabular-nums}
+.hstat{padding:14px 6px}
+.hstat b{display:block;font-family:'Jost','Zen Kaku Gothic New',sans-serif;font-size:32px;font-weight:700;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums}
 .hstat b i{font-style:normal;font-size:15px;font-weight:700;margin-left:2px;font-family:'Zen Kaku Gothic New',sans-serif}
-.hstat span{font-size:12px;color:var(--sub);letter-spacing:.05em;font-weight:700}
+.hstat span{font-size:12px;color:#BFD8D2;letter-spacing:.05em;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-weight:700;letter-spacing:.04em;text-decoration:none;cursor:pointer;border:0;min-height:56px;padding:14px 28px;font-size:16px;transition:transform .18s,box-shadow .18s,filter .18s}
-.btn-cta{background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff;box-shadow:0 8px 22px rgba(217,119,6,.32)}
+.btn-cta{background:linear-gradient(135deg,#F2760A,#FF9E3D);color:#fff;box-shadow:0 8px 22px rgba(242,118,10,.32)}
 .btn-cta:hover{filter:brightness(1.05);transform:translateY(-2px)}
 .btn-hero{font-size:18px;min-height:62px;padding:16px 36px}
 .btn-glass{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
@@ -327,6 +327,21 @@ footer.site .fname{font-weight:900;color:var(--primary);font-size:15px;letter-sp
   .wiz-q,.opts{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* === brand theme 2026-11-30: score ring / details / compare block === */
+.ringwrap{display:inline-flex;flex-direction:column;align-items:center;gap:1px;flex:none}
+.ringcap{font-size:10.5px;color:var(--sub);font-weight:700;letter-spacing:.04em}
+.svc-det{margin-top:8px}
+.svc-det summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--primary-deep)}
+.svc-det .det-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 20px;margin-top:8px;font-size:12.5px}
+.svc-det .det-grid .k{color:var(--sub);font-size:11.5px}
+.minirow{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+.minirow .mn{font-weight:900;font-size:15.5px;min-width:140px}
+.minirow .mn a{color:var(--ink);text-decoration:none}
+.minirow .mf2{font-size:12px;color:var(--sub)}
+.minirow .mf2 b{color:var(--ink);font-size:14.5px;display:block}
+.minirow .go2{margin-left:auto;flex:none;background:linear-gradient(135deg,#F2760A,#FF9E3D);color:#fff;font-weight:900;padding:10px 20px;border-radius:999px;font-size:13.5px;text-decoration:none}
+@media(max-width:640px){.minirow{flex-wrap:wrap}.minirow .go2{margin-left:0}.svc-det .det-grid{grid-template-columns:1fr}}
 </style></head>
 <body>
 <header class="site"><div class="wrap"><div class="logo">建設的な資金調達を実現するサイト<small>あなたの状態で使える資金調達を、全ての手法から探し出す</small></div><div class="hdr-stats"><div><span>収録サービス</span><b>331<i>件</i></b></div><div><span>口コミ集計</span><b>5,184<i>件</i></b></div></div><nav class="dnav"><a href="index.html#check">状態チェック</a><a href="methods/index.html">手法ガイド</a><a href="articles/index.html#basics">基礎知識</a><a href="articles/index.html#guides">状態別の記事</a><a href="index.html#compare">比較</a><a href="index.html#search">サービスを探す</a></nav><a class="hdr-cta" href="index.html#check">状態チェック</a><button class="menu-btn" onclick="document.body.classList.add('menu-open')">メニュー</button></div></header>
@@ -356,7 +371,7 @@ footer.site .fname{font-weight:900;color:var(--primary);font-size:15px;letter-sp
 <div class="hero-stats">
 <div class="hstat"><b><span data-count="331">0</span><i>件</i></b><span>収録サービス</span></div>
 <div class="hstat"><b><span data-count="24">0</span><i>件</i></b><span>資金調達の手法</span></div>
-<div class="hstat"><b><span data-count="57">0</span><i>件</i></b><span>観測で直した条件の差分</span></div>
+<div class="hstat"><b><span data-count="5184">0</span><i>件</i></b><span>集計した口コミ</span></div>
 <div class="hstat"><b style="font-size:22px;padding-top:8px">2026-11-26</b><span>最終確認日</span></div>
 </div>
 </div></div>
@@ -388,17 +403,14 @@ footer.site .fname{font-weight:900;color:var(--primary);font-size:15px;letter-sp
 </div>
 </section>
 
-<section>
-<p class="eyebrow dark">WHY THIS SITE</p>
-<h2 class="sec">順番を間違えると、コストと信用を無駄遣いします</h2>
-<p class="sec-sub">下の4つは、このサイトが比べるときの決まりです。各カードから、決まりの裏づけを書いたページへ進めます。</p>
-<div class="sgrid">
-<div class="scard"><i>1</i><b>24の手法を、1か所で比べる</b><p>24手法・331サービス・268社を、1つの物差しで収録しています。ファクタリングだけ、融資だけのサイトでは出てこない候補まで並びます。</p><a href="methods/index.html">手法の一覧を見る</a></div>
-<div class="scard"><i>2</i><b>結果は、連絡先なしで全部出す</b><p>状態チェックは、連絡先を聞かずに、使える手法と外れる理由まで表示します。候補が見つかった段階で止めることもできます。</p><a href="#check">状態チェックをする</a></div>
-<div class="scard"><i>3</i><b>費用は、上限まで書く</b><p>公式が公表していない項目は「公表を確認できていません」と書き、推測で埋めません。透明性スコアは、確認できた公表項目の数です。</p><a href="about.html">掲載の基準と定義を見る</a></div>
-<div class="scard"><i>4</i><b>条件の変更は、日付つきで公開する</b><p>各社の公表を確認し、掲載と食い違う点があれば直します。直した内容は、日付つきで記録に残します。</p><a href="observation.html">観測の記録を見る</a></div>
-</div>
+
+<section id="compare">
+<p class="eyebrow dark">COMPARE NOW</p>
+<h2 class="sec">いま比べられる、ファクタリング上位</h2>
+<p class="sec-sub">透明性スコア（公表の充足度）順です。条件の良さの順ではありません。全122件の比較は<a href="compare/ファクタリング2社間.html">ファクタリングのサービス比較</a>にあります。</p>
+<div class="minirow"><div class="mn"><a href="services/s125.html">ラボル</a></div><span class="ringwrap"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22.0" cy="22.0" r="19.0" fill="#fff" stroke="#D8E4DF" stroke-width="4"/><circle cx="22.0" cy="22.0" r="19.0" fill="none" stroke="#0E7C66" stroke-width="4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="23.9" transform="rotate(-90 22.0 22.0)"/><text x="22.0" y="28" text-anchor="middle" font-family="Jost" font-weight="700" font-size="15" fill="#0B2E35">4</text></svg><span class="ringcap">透明性 /5</span></span><div class="mf2">手数料<b>10%</b></div><div class="mf2">入金まで<b>最短30分</b></div><a class="go2" href="articles/factoring-recommend.html">比べる</a></div><div class="minirow"><div class="mn"><a href="services/s307.html">資金調達プロ</a></div><span class="ringwrap"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22.0" cy="22.0" r="19.0" fill="#fff" stroke="#D8E4DF" stroke-width="4"/><circle cx="22.0" cy="22.0" r="19.0" fill="none" stroke="#0E7C66" stroke-width="4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="23.9" transform="rotate(-90 22.0 22.0)"/><text x="22.0" y="28" text-anchor="middle" font-family="Jost" font-weight="700" font-size="15" fill="#0B2E35">4</text></svg><span class="ringcap">透明性 /5</span></span><div class="mf2">手数料<b>公表なし</b></div><div class="mf2">入金まで<b>公表なし</b></div><a class="go2" href="articles/factoring-recommend.html">比べる</a></div><div class="minirow"><div class="mn"><a href="services/s104.html">アクセルファクター</a></div><span class="ringwrap"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22.0" cy="22.0" r="19.0" fill="#fff" stroke="#D8E4DF" stroke-width="4"/><circle cx="22.0" cy="22.0" r="19.0" fill="none" stroke="#0E7C66" stroke-width="4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="47.8" transform="rotate(-90 22.0 22.0)"/><text x="22.0" y="28" text-anchor="middle" font-family="Jost" font-weight="700" font-size="15" fill="#0B2E35">3</text></svg><span class="ringcap">透明性 /5</span></span><div class="mf2">手数料<b>0.5%〜12%</b></div><div class="mf2">入金まで<b>最短2時間</b></div><a class="go2" href="articles/factoring-recommend.html">比べる</a></div><div class="minirow"><div class="mn"><a href="services/s094.html">QuQuMo</a></div><span class="ringwrap"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22.0" cy="22.0" r="19.0" fill="#fff" stroke="#D8E4DF" stroke-width="4"/><circle cx="22.0" cy="22.0" r="19.0" fill="none" stroke="#0E7C66" stroke-width="4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="47.8" transform="rotate(-90 22.0 22.0)"/><text x="22.0" y="28" text-anchor="middle" font-family="Jost" font-weight="700" font-size="15" fill="#0B2E35">3</text></svg><span class="ringcap">透明性 /5</span></span><div class="mf2">手数料<b>1%〜14.8%</b></div><div class="mf2">入金まで<b>最短2時間</b></div><a class="go2" href="articles/factoring-recommend.html">比べる</a></div><div class="minirow"><div class="mn"><a href="services/s076.html">Easy factor</a></div><span class="ringwrap"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22.0" cy="22.0" r="19.0" fill="#fff" stroke="#D8E4DF" stroke-width="4"/><circle cx="22.0" cy="22.0" r="19.0" fill="none" stroke="#0E7C66" stroke-width="4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="47.8" transform="rotate(-90 22.0 22.0)"/><text x="22.0" y="28" text-anchor="middle" font-family="Jost" font-weight="700" font-size="15" fill="#0B2E35">3</text></svg><span class="ringcap">透明性 /5</span></span><div class="mf2">手数料<b>2%〜8%</b></div><div class="mf2">入金まで<b>最短60分</b></div><a class="go2" href="articles/factoring-recommend.html">比べる</a></div>
 </section>
+
 
 
 <section id="sim">
@@ -430,6 +442,19 @@ function simCalc(){
     '<td style="text-align:right"><b>' + (amt - r.hi).toFixed(1) + '〜' + (amt - r.lo).toFixed(1) + '万円</b></td></tr>').join('');
 }
 </script>
+
+
+<section>
+<p class="eyebrow dark">WHY THIS SITE</p>
+<h2 class="sec">順番を間違えると、コストと信用を無駄遣いします</h2>
+<p class="sec-sub">下の4つは、このサイトが比べるときの決まりです。各カードから、決まりの裏づけを書いたページへ進めます。</p>
+<div class="sgrid">
+<div class="scard"><i>1</i><b>24の手法を、1か所で比べる</b><p>24手法・331サービス・268社を、1つの物差しで収録しています。ファクタリングだけ、融資だけのサイトでは出てこない候補まで並びます。</p><a href="methods/index.html">手法の一覧を見る</a></div>
+<div class="scard"><i>2</i><b>結果は、連絡先なしで全部出す</b><p>状態チェックは、連絡先を聞かずに、使える手法と外れる理由まで表示します。候補が見つかった段階で止めることもできます。</p><a href="#check">状態チェックをする</a></div>
+<div class="scard"><i>3</i><b>費用は、上限まで書く</b><p>公式が公表していない項目は「公表を確認できていません」と書き、推測で埋めません。透明性スコアは、確認できた公表項目の数です。</p><a href="about.html">掲載の基準と定義を見る</a></div>
+<div class="scard"><i>4</i><b>条件の変更は、日付つきで公開する</b><p>各社の公表を確認し、掲載と食い違う点があれば直します。直した内容は、日付つきで記録に残します。</p><a href="observation.html">観測の記録を見る</a></div>
+</div>
+</section>
 
 
 <section>
@@ -765,7 +790,7 @@ if(m.id === 'M07' && ans.docs2 && ans.docs2!== 'two') h += '<p class="note">注�
 if(m.id === 'M06' && ans.sales && ans.sales!== 'down') h += '<p class="note">セーフティネット保証5号は、指定業種で直近の売上が減っていることが認定の要件です。要件に当たらない場合は、一般の保証枠が入口になります。</p>';
 if(m.id === 'M16' && ans.tax && ans.tax!== 'none') h += '<p class="note">報酬債権の専門会社には、税金の滞納があっても審査に影響しないと案内する会社があります。条件は会社ごとに異なるため、見積もりで確認してください。</p>';
 for(const s of svcs.slice(0,3)){
-h += '<div class="svc"><div><b><a href="services/' + s.id.toLowerCase() + '.html">' + s.name + '</a></b>（' + s.entity + '）<br>手数料 ' + feeText(s) + '／入金 ' + (s.speed || '―') + '／公表している金額 ' + amtText(s) + deadlineBadge(s) + '</div><span class="badge' + ((parseInt(s.score)||0) >= 3? '': ' low') + '">透明性 ' + (s.score || '―') + ' / 5</span></div>';
+h += '<div class="svc"><div><b><a href="services/' + s.id.toLowerCase() + '.html">' + s.name + '</a></b>（' + s.entity + '）<br>手数料 ' + feeText(s) + '／入金 ' + (s.speed || '―') + '／公表している金額 ' + amtText(s) + deadlineBadge(s) + '</div>' + scoreBadge(s.score) + '</div>';
 }
 if(svcs.length) h += '<p class="note">金額は各社が公表している範囲で、調達できる金額の約束ではありません。手数料の上限が「非公表」の会社は、見積もりで確認が必要です。</p>';
 if(svcs.length && parseInt(ans.days || '999', 10) < 999) h += '<p class="note">「期限に間に合う目安／期限には厳しい目安」は、各社が公表している最短の入金時期と、あなたが選んだ時期（' + DAYS_LABEL[ans.days] + '）を比べた目安です。実際の入金は、審査の進み方で変わります。</p>';
@@ -940,7 +965,8 @@ function amtText(s){
   if(!bad(lo)) return lo + '〜';
   return '―';
 }
-function scoreBadge(s){ const v = parseInt(s) || 0; return '<span class="badge' + (v >= 3 ? '' : ' low') + '">透明性 ' + (s || '―') + '</span>'; }
+function ringSVG(v, size){ size = size || 40; var r = (size - 6) / 2, c = 2 * Math.PI * r, off = c * (1 - v / 5), cx = size / 2; return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '"><circle cx="' + cx + '" cy="' + cx + '" r="' + r + '" fill="#fff" stroke="#D8E4DF" stroke-width="4"/><circle cx="' + cx + '" cy="' + cx + '" r="' + r + '" fill="none" stroke="#0E7C66" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cx + ')"/><text x="' + cx + '" y="' + (cx + size * 0.14) + '" text-anchor="middle" font-family="Jost" font-weight="700" font-size="' + (size * 0.34) + '" fill="#0B2E35">' + v + '</text></svg>'; }
+function scoreBadge(s){ const v = parseInt(s) || 0; return '<span class="ringwrap">' + ringSVG(v) + '<span class="ringcap">透明性 /5</span></span>'; }
 let lastRows = [], shownCount = 15;
 function runSearch(){
   const mid = document.getElementById('f-method').value;
