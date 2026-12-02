@@ -9,14 +9,14 @@
 <style>
 :root{
   --primary:#0E7C66; --primary-deep:#0A5C4B; --cta:#D96C06; --cta-dark:#B45309; --gold:#F59E0B;
-  --ink:#0B2E35; --sub:#4A5D63; --bg:#F2F7F5; --surface:#FFFFFF; --line:#D8E4DF; --chip:#E7F2EE;
+  --ink:#0B2E35; --sub:#4A5D63; --bg:#FFFFFF; --surface:#FFFFFF; --line:#D8E4DF; --chip:#E7F2EE;
   --shadow:0 1px 2px rgba(15,90,80,.04),0 10px 30px rgba(15,90,80,.07);
   --shadow-lg:0 2px 6px rgba(15,90,80,.05),0 20px 44px rgba(15,90,80,.13);
   --radius:16px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',-apple-system,sans-serif;font-size:16px;line-height:1.85;letter-spacing:.02em;color:var(--ink);background:var(--bg);margin:0;padding:0 0 120px;-webkit-font-smoothing:antialiased}
+body{font-family:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',-apple-system,sans-serif;font-size:16px;line-height:1.85;letter-spacing:.02em;color:var(--ink);background-color:var(--bg);background-image:linear-gradient(rgba(14,124,102,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(14,124,102,.08) 1px,transparent 1px);background-size:26px 26px;margin:0;padding:0 0 120px;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--primary);color:#fff}
 .wrap{max-width:1024px;margin:0 auto;padding:0 20px}
 a{color:var(--primary)}
@@ -33,7 +33,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .hdr-stats span{font-size:11px;color:var(--sub);font-weight:700;letter-spacing:.05em;white-space:nowrap}
 .hdr-stats b{font-family:'Jost','Zen Kaku Gothic New',sans-serif;font-size:16px;font-weight:700;color:var(--cta);font-variant-numeric:tabular-nums}
 .hdr-stats b i{font-style:normal;font-size:11px;margin-left:1px}}
-.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#EAF3F0,#F2F7F5)}
+.hero{position:relative;overflow:hidden;background:transparent}
 .hero-in{position:relative;padding:52px 0 30px}
 .hero-grid{display:grid;gap:28px}
 @media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:start}}
@@ -357,7 +357,7 @@ footer.site .fname{font-weight:900;color:var(--primary);font-size:15px;letter-sp
 <div class="hero-grid">
 <div class="hero-main">
 <p class="eyebrow">⚡ 支払いが迫っている経営者のための、資金調達の比較サイト</p>
-<h1>資金調達はbr><em>申し込む順番</em>で<br>損が決まります</h1>
+<h1>資金調達は<br><em>申し込む順番</em>で<br>損が決まります</h1>
 <p class="lead">期限が迫ると、つい目先の方法に申し込んでしまいます。でも<mark>最初に申し込む方法を間違えると、手数料で大きく損をしたり、間に合わない方法に時間を取られたりします。</mark>このサイトは、公的・銀行系の手法から順に、あなたの状態で使える方法を確かめます。</p>
 <a class="btn btn-cta btn-hero2" href="#check"><span><span class="bh-t">使える手法をチェックする</span><span class="bh-s">無料です。結果はその場で全部表示します。連絡先は不要です</span></span><span class="bh-c">›</span></a>
 <div class="hero-links">
