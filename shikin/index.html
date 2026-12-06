@@ -437,6 +437,7 @@ footer.site .fname{font-weight:900;color:var(--primary);font-size:15px;letter-sp
 <p class="sec-sub">費用の低い手法から順に全24手法を判定し、使える手法と金額の目安（各社が公表している範囲）を表示します。質問は最大で14問です。途中で止めて、その時点までの結果を見ることもできます。</p>
 <div class="panel" id="wiz">
 <div class="step-label" id="step-label">STEP 1 / 4</div>
+<p class="note" style="margin:2px 0 10px">最大14問・約1分で終わります。連絡先は不要で、結果はその場で全部表示します。</p>
 <div class="progress"><i id="progress-bar" style="width:0%"></i></div>
 <div class="wiz-q" id="wiz-q"></div>
 <div class="opts" id="wiz-opts"></div>
@@ -579,6 +580,7 @@ function simCalc(){
 <tr><th>用意する書類</th><td>決算書、試算表、売掛金の請求書、本人確認書類 ほか</td></tr>
 </table></div>
 <ul class="sb-points"><li>候補の手法と会社に加えて、外れた手法とその理由も載ります</li><li>手法ごとに違う必要書類を、共通分から先にそろえる形で一覧にします</li><li>印刷・保存して、各社の担当者への相談に使えます</li></ul>
+<p class="sb-lead" style="margin-top:14px">進み方は3つです。①資金調達チェック（最大14問・約1分・連絡先は不要です）②結果で申し込む順番を確認する ③現状シートを送信する（入力は4項目だけです）。送信先は合同会社MELSYで、営業電話はしません。</p>
 <div class="sb-ctas"><a class="btn btn-cta btn-hero" href="index.html#check">資金調達をチェックしてシートを作る</a><a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSf48qJWe-muxLveesTBzHgfHhrD5b7jgVHew2RjvRThgWtPuA/viewform" target="_blank" rel="noopener">チェックなしで申し込む</a></div>
 <p class="sb-note">チェックなしで申し込む場合は、フォームの最後の欄に今の状況（期限・希望額など）を書いてください。内容を確認のうえ、メールでご連絡します。シートの作成も相談も無料です。連絡先の使い方は<a href="privacy.html">プライバシーポリシー</a>に書いています。</p>
 </div>
@@ -970,7 +972,7 @@ h += '<div class="panel act-panel"><b>この順番で進めてください</b><o
 + '</div>';
 }
 h += '<div class="lead-panel" id="lead"><h3>結果と現状をまとめた「現状シート」を作る</h3>'
-+ '<p>この結果と、あなたの現状（期限・希望額・売掛先・決算の状態）、用意する書類を1枚にまとめたシートです。各社の担当者にそのまま渡せます。作成は無料です。</p>'
++ '<p>この結果と、あなたの現状（期限・希望額・売掛先・決算の状態）、用意する書類を1枚にまとめたシートです。各社の担当者にそのまま渡せます。作成は無料です。入力は4項目だけです（電話番号は任意）。送信すると、その場でシートが表示されます。送信先は合同会社MELSYで、内容を確認してメールでご連絡します。営業電話はしません。</p>'
 + '<form class="lead-form" action="https://docs.google.com/forms/d/e/1FAIpQLSf48qJWe-muxLveesTBzHgfHhrD5b7jgVHew2RjvRThgWtPuA/formResponse" method="POST" target="gform_sink" onsubmit="return submitLead()">'
 + '<input type="hidden" name="entry.18224998" value="' + sumText.replace(/"/g, '”') + '">'
 + '<label>会社名<span class="req">必須</span><input type="text" name="entry.1873836302" required autocomplete="organization"></label>'
