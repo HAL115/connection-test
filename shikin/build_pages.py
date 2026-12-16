@@ -625,6 +625,20 @@ with open(f'{OUT}/companies/index.html', 'w') as f:
 urls.append('companies/index.html')
 
 # ---------- service pages ----------
+LABOL_ROLES = {'S125': '自社買取', 'S307': 'メディア・紹介窓口'}
+REFERRAL_TERMS = '紹介先の見積書で確認'
+
+def role_label(service):
+    role = LABOL_ROLES.get(service['id'])
+    return f'（{role}）' if role else ''
+
+def ranking_terms(service):
+    if service['id'] == 'S307':
+        return (REFERRAL_TERMS,) * 3
+    return (fee_text(service['fee_lo'], service['fee_hi']),
+            esc(service['speed']) or '―',
+            amt_text(service['amt_lo'], service['amt_hi']))
+
 for s in services:
     sid = s['id']
     e = ent_by_id.get(s['entity_id'], {})
@@ -704,18 +718,26 @@ for s in services:
         if _rel:
             parts += '<p><b>同じ手法のサービス</b></p><ul>' + ''.join(f'<li><a href="{x["id"].lower()}.html">{esc(x["name"])}</a>（{esc(x["entity"])}）</li>' for x in _rel) + '</ul>'
         rel_svcs = f'<h2>関連するサービス</h2>{parts}'
+    intro = f'{esc(s["entity"])}が提供する{esc(m.get("name", ""))}のサービスです。条件は公式の公表に基づき、確認日を付けています。'
+    if sid == 'S125':
+        intro = '株式会社ラボルの請求書直接買取サービスです。口コミは運営会社単位の集計です。'
+    if sid == 'S307':
+        intro = '株式会社ラボルが運営する資金調達メディア・紹介窓口です。買取契約の相手・手取り・着金日は紹介先の見積書で確認してください。口コミは運営会社単位の集計です。'
+        rows = kv_table([('窓口の運営会社', esc(s['entity'])), ('事業形態', '仲介・紹介'),
+                         ('手数料・買取額・着金日', REFERRAL_TERMS)])
+        features = '<p><a href="https://shikin-pro.com/policy">資金調達プロの利用規約</a></p>'
     body = f"""
 <p class="note"><a href="../index.html">トップ</a> ／ サービス ／ {esc(s['name'])}</p>
 <h1>{esc(s['name'])}</h1>
-<p>{esc(s['entity'])}が提供する{esc(m.get('name', ''))}のサービスです。条件は公式の公表に基づき、確認日を付けています。</p>
+<p>{intro}</p>
 {ended_banner}
 {dup_banner}
 {pr}
 <h2>条件</h2>
 {rows}
-{_radar_block(_svc_axes(s), esc(s.get('score', '') or e.get('score', '') or '―'), 'このサービスが公式に公表している項目の深さを、5つの軸で見たものです。')}
-{_fee_band(s)}
-{_svc_reading(s)}
+{'' if sid == 'S307' else _radar_block(_svc_axes(s), esc(s.get('score', '') or e.get('score', '') or '―'), 'このサービスが公式に公表している項目の深さを、5つの軸で見たものです。')}
+{_fee_band(s) if sid != 'S307' else ''}
+{_svc_reading(s) if sid != 'S307' else ''}
 {features}
 {ent_block}
 {rel_svcs}
@@ -727,12 +749,19 @@ for s in services:
     slug = f'services/{sid.lower()}.html'
     svc_ld = {'@context': 'https://schema.org', '@type': 'Service', 'name': s['name'],
               'serviceType': m.get('name', ''), 'provider': {'@type': 'Organization', 'name': s['entity'], 'url': build.BASE_URL + f'companies/{s["entity_id"].lower()}.html'}}
-    if s['features']:
+    if sid == 'S307':
+        svc_ld['serviceType'] = '資金調達の情報提供・紹介'
+        svc_ld['description'] = intro
+    elif s['features']:
         svc_ld['description'] = s['features'][:200]
     ld = json.dumps([svc_ld, json.loads(crumbs(('トップ', ''), (s['name'], slug)))], ensure_ascii=False)
     desc = f'{s["name"]}（{s["entity"]}）の条件です。手数料 {fee_text(s["fee_lo"], s["fee_hi"])}、入金スピード、金額、必要書類を公式の公表に基づいて掲載しています。'
+    service_title = f'{s["name"]}（{s["entity"]}）｜手数料・入金スピード・金額の条件'
+    if sid in LABOL_ROLES:
+        service_title = f'{s["name"]}｜{LABOL_ROLES[sid]}の利用条件'
+        desc = intro
     with open(f'{OUT}/{slug}', 'w') as f:
-        f.write(build.page(f'{s["name"]}（{s["entity"]}）｜手数料・入金スピード・金額の条件' + ('（統合済み）' if _twin else ''), body, article=True, desc=desc, ld=ld, path=f'services/{_twin["id"].lower()}.html' if _twin else slug))
+        f.write(build.page(service_title + ('（統合済み）' if _twin else ''), body, article=True, desc=desc, ld=ld, path=f'services/{_twin["id"].lower()}.html' if _twin else slug))
     urls.append(slug)
 
 # ---------- compare pages ----------
@@ -749,7 +778,7 @@ for mid in sorted(compare_methods):
         f'<td>{badge_score(s.get("score", ""))}</td></tr>'
         for s in direct)
     inter_rows = ''.join(
-        f'<div class="svc"><div><b><a href="../services/{s["id"].lower()}.html">{esc(s["name"])}</a></b>（{esc(s["entity"])}）<br>形態：{esc(s["form"])}。自社で買取や貸付を行う事業者ではないため、条件の数字では並べていません。</div></div>'
+        f'<div class="svc"><div><b><a href="../services/{s["id"].lower()}.html">{esc(s["name"])}</a></b>（{esc(s["entity"])}）{role_label(s)}<br>形態：{esc(s["form"])}。自社で買取や貸付を行う事業者ではないため、条件の数字では並べていません。</div></div>'
         for s in inter)
     _cb = ''
     for _s in direct:
@@ -1092,19 +1121,23 @@ for mid in rank_methods:
     for i, s in enumerate(pool[:3]):
         rv = REVIEWS.get(s.get('entity_id', ''), {})
         rv_t = f'Google口コミ ★{rv["rating"]}（{rv["count"]}件）' if rv and rv.get('count') else '口コミ集計なし'
+        fee, speed, amount = ranking_terms(s)
+        if s['id'] in LABOL_ROLES:
+            rv_t = '運営会社の集計：' + rv_t
         cards += (f'<div class="rank-card"><div class="rank-head"><span class="rank-num">{i + 1}</span>'
-                  f'<h3><a href="../services/{s["id"].lower()}.html">{esc(s["name"])}</a></h3></div>'
+                  f'<h3><a href="../services/{s["id"].lower()}.html">{esc(s["name"])}</a>{role_label(s)}</h3></div>'
                   f'<p class="rank-ent">{esc(s["entity"])}</p>'
-                  f'<dl class="kv"><dt>手数料</dt><dd>{fee_text(s["fee_lo"], s["fee_hi"])}</dd>'
-                  f'<dt>入金スピード</dt><dd>{esc(s["speed"]) or "―"}</dd>'
-                  f'<dt>金額</dt><dd>{amt_text(s["amt_lo"], s["amt_hi"])}</dd></dl>'
+                  f'<dl class="kv"><dt>手数料</dt><dd>{fee}</dd>'
+                  f'<dt>入金スピード</dt><dd>{speed}</dd>'
+                  f'<dt>金額</dt><dd>{amount}</dd></dl>'
                   f'<p class="rank-meta">透明性スコア {_sc(s)}／5 ・ {rv_t}</p></div>')
     rows_r = ''.join(
-        f'<tr><td>{i + 1}</td><td><b><a href="../services/{s["id"].lower()}.html">{esc(s["name"])}</a></b></td>'
-        f'<td>{esc(s["entity"])}</td><td>{fee_text(s["fee_lo"], s["fee_hi"])}</td>'
-        f'<td>{esc(s["speed"]) or "―"}</td><td>{amt_text(s["amt_lo"], s["amt_hi"])}</td>'
+        f'<tr><td>{i + 1}</td><td><b><a href="../services/{s["id"].lower()}.html">{esc(s["name"])}</a></b>{role_label(s)}</td>'
+        f'<td>{esc(s["entity"])}</td><td>{fee}</td>'
+        f'<td>{speed}</td><td>{amount}</td>'
         f'<td>{_sc(s)}／5</td></tr>'
-        for i, s in enumerate(pool))
+        for i, s in enumerate(pool)
+        for fee, speed, amount in [ranking_terms(s)])
     body_r = f"""
 <p class="note"><a href="../index.html">トップ</a> ／ <a href="../methods/{build.mslug(mid)}.html">{esc(m['name'])}</a> ／ ランキング</p>
 <h1>{esc(m['name'])}のサービスランキング</h1>
