@@ -535,11 +535,25 @@ for _s in services:
         _direct[_s['method']] += 1
 COMPARE_MIDS = [m['id'] for m in methods if _direct[m['id']] >= 4]
 
+FOOTER_GUIDE_LABELS = {
+    "guide-rejected.html": "銀行融資の否決後の相談先",
+    "guide-equipment.html": "設備投資の支払日と調達方法",
+    "guide-subsidy-bridge.html": "補助金の交付決定から入金まで",
+    "guide-urgent.html": "支払期限が迫ったときの不足額",
+    "guide-sole-proprietor.html": "個人事業主の資金調達と申告書類",
+    "guide-order-received.html": "受注後の仕入れ・外注費",
+    "guide-arv-delay.html": "売掛金の入金遅延と取引先倒産",
+    "guide-kouko-bridge.html": "公庫の入金前に支払いがあるとき",
+    "guide-first-time.html": "初めての資金調達",
+    "guide-startup.html": "創業前後の資金調達",
+    "guide-tax-payment.html": "納税期限前の相談と準備",
+}
+
 def footer_cols(prefix):
     def links(items):
         return ''.join(f'<a class="l" href="{u}">{html.escape(t)}</a>' for u, t in items)
     basics = links([(f'{prefix}articles/{sl}', ART_TITLES[sl]) for sl in BASICS_SLUGS])
-    pillars = links([(f'{prefix}articles/{sl}', ART_TITLES[sl]) for sl in PILLAR_SLUGS])
+    pillars = links([(f'{prefix}articles/{sl}', FOOTER_GUIDE_LABELS.get(sl, ART_TITLES[sl])) for sl in PILLAR_SLUGS])
     meths = links([(f'{prefix}methods/{mslug(mm["id"])}.html', mm['name']) for mm in methods])
     comps = links([(f'{prefix}compare/{mslug(mid)}.html', next(mm['name'] for mm in methods if mm['id'] == mid) + 'のサービス比較') for mid in COMPARE_MIDS])
     extra = links([(f'{prefix}compare-tool.html', '比較ツール（最大4社まで）'), (f'{prefix}cost-index.html', '資金調達コスト・インデックス'), (f'{prefix}companies/index.html', '運営会社の一覧'), (f'{prefix}ranking/index.html', '手法別ランキング'), (f'{prefix}observation.html', '観測の記録')])
