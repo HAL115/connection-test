@@ -664,7 +664,7 @@ state_cards = [
     ('大きな受注が決まったが先に費用がかかる', '注文書の段階で使える系統を見る', 'articles/guide-order-received.html'),
     ('納税の期限が近いが資金が足りない', '滞納になる前の手当てを見る', 'articles/guide-tax-payment.html'),
     ('個人事業主で法人との違いを知りたい', '個人事業主の窓口と順番を見る', 'articles/guide-sole-proprietor.html'),
-    ('診療報酬・介護報酬の入金が約2か月先', '報酬の債権で使える系統を見る', 'articles/guide-medical-care.html'),
+    ('診療・介護報酬の着金と支払日のずれ', '給与日の不足額を確かめる', 'articles/guide-medical-care.html'),
     ('手形・でんさいを受け取った', '現金化の仕組みと注意点を見る', 'articles/guide-notes-receivable.html'),
     ('売掛金を早く現金化したい', 'ファクタリングの仕組みと手順を見る', 'articles/basics-2sha.html'),
     ('ファクタリングの全体像を知りたい', '種類と借入との違いを見る', 'articles/basics-factoring.html'),
