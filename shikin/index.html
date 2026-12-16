@@ -447,7 +447,7 @@ footer.site .fname{font-weight:900;color:var(--primary);font-size:15px;letter-sp
 <iframe name="gform_sink" style="display:none" title="送信先"></iframe>
 <div class="steps3">
 <div class="step3 rv"><b><i>1</i>質問に答える</b><p>上位の手法から順に、審査で見られる条件を確認します。途中で止めて、その時点までの結果を見ることもできます。</p></div>
-<div class="step3 rv"><b><i>2</i>間に合う手法と候補が出る</b><p>上位の系統から順に出ます。向かない手法も、理由つきで確認できます。</p></div>
+<div class="step3 rv"><b><i>2</i>候補と着金日の確認ポイントが出る</b><p>上位の系統から順に出ます。向かない手法も、理由つきで確認できます。</p></div>
 <div class="step3 rv"><b><i>3</i>現状シートを担当者へ渡す</b><p>結果と現状を1枚にまとめたシートを作れます。担当者への相談が早く進みます。</p></div>
 </div>
 </section>
@@ -879,7 +879,7 @@ for(const s of svcs.slice(0,3)){
 h += '<div class="svc"><div>' + (s.logo ? '<img class="logo-img card-logo" src="assets/logos/' + s.logo + '" alt="">' : '') + '<b><a href="services/' + s.id.toLowerCase() + '.html">' + s.name + '</a></b>（' + s.entity + '）<br>' + (s.fee_type || '費用') + ' ' + feeText(s) + '／入金 ' + (s.speed || '―') + '／公表している金額 ' + amtText(s) + deadlineBadge(s) + (goBtn(s) ? '<br>' + goBtn(s) : '') + '</div>' + scoreBadge(s.score) + '</div>';
 }
 if(svcs.length) h += '<p class="note">金額は各社が公表している範囲で、調達できる金額の約束ではありません。費用の上限が「非公表」の会社は、見積もりで確認が必要です。</p>';
-if(svcs.length && parseInt(ans.days || '999', 10) < 999) h += '<p class="note">「期限に間に合う目安／期限には厳しい目安」は、各社が公表している最短の入金時期と、あなたが選んだ時期（' + DAYS_LABEL[ans.days] + '）を比べた目安です。実際の入金は審査の進み方で変わります。</p>';
+if(svcs.length && parseInt(ans.days || '999', 10) < 999) h += '<p class="note">「公表目安内／期限には厳しい目安」は、公表されている入金時期と選んだ期限（' + DAYS_LABEL[ans.days] + '）の比較です。審査回答は入金ではありません。支払いに使える資金として数える前に、実際の着金日を確認してください。</p>';
 h += '<div class="cta-row">';
 if(svcs.length) h += '<button class="btn btn-cta btn-sm" data-goto="' + m.id + '">候補 ' + svcs.length + '件を比べる</button>';
 if(COMPARE[m.id]) h += '<a class="btn btn-sub btn-sm" href="' + COMPARE[m.id] + '">比較の記事を読む</a>';
@@ -948,14 +948,14 @@ const sumText = '' + stateRows.map(r => r[0] + '：' + r[1]).join('／')
 const chips = stateRows.filter(r => r[1]).map(r => '<span class="chip">' + r[0] + '：' + r[1] + '</span>').join('');
 if(shownFlat.length){
 const top = shownFlat.slice(0, 3);
-h += '<div class="result-top"><p class="note" style="margin:0 0 4px">チェックの結果（全' + METHODS.length + '手法を確認）</p>'
+h += '<div class="result-top"><p class="note" style="margin:0 0 4px">チェックの結果（' + (partial && pendingNames.length ? '回答済みの範囲。未判定 ' + pendingNames.length + '手法' : '全' + METHODS.length + '手法を確認') + '）</p>'
 + '<h3>申し込む順番はの' + shownFlat.length + '件です</h3>'
 + '<ol>' + top.map(x => '<li><b>' + x.m.name + '</b>（' + TIER_SHORT[x.t] + '）' + (x.isA? ' <span class="badge">可能性が高い</span>': '') + (x.m._maybe? ' <span class="badge low">最短では間に合うが確実ではない</span>': '') + '</li>').join('') + '</ol>'
 + '<p style="margin:6px 0 10px">費用の低い系統から順に並べました。各手法の候補の会社と申し込み先はこの下にあります。外れた手法と理由は末尾にまとめました。' + (partial && pendingNames.length? 'まだ確認していない手法が' + pendingNames.length + '件あります。続きの質問に答えると、その分も判定できます。': '') + '</p>'
 + '<p class="note" style="margin:0 0 10px">この順番は、各社が公表している条件（対象・必要書類・入金までの期間）と、あなたの回答を照合して決めています。掲載条件の最終確認日は' + CHECKED_DATE + 'です。運営は合同会社MELSYです。</p>'
 + '<div>' + chips + '</div></div>';
 } else {
-h += '<div class="result-top"><p class="note" style="margin:0 0 4px">チェックの結果（全' + METHODS.length + '手法を確認）</p>'
+h += '<div class="result-top"><p class="note" style="margin:0 0 4px">チェックの結果（' + (partial && pendingNames.length ? '回答済みの範囲。未判定 ' + pendingNames.length + '手法' : '全' + METHODS.length + '手法を確認') + '）</p>'
 + '<h3>今の条件に合う手法は、公表条件では見つかりませんでした</h3>'
 + '<p style="margin:6px 0 10px">条件を少し変えると、結果が変わることがあります。外れた手法と理由は末尾にまとめました。相談したい場合は、下のフォームから診断結果を添えてMELSYへ送信できます。</p>'
 + '<p class="note" style="margin:0 0 10px">この判定は、各社が公表している条件（対象・必要書類・入金までの期間）と、あなたの回答を照合した結果です。掲載条件の最終確認日は' + CHECKED_DATE + 'です。運営は合同会社MELSYです。</p>'
@@ -967,9 +967,9 @@ if(shownFlat.length){
 const top = shownFlat[0];
 const topSvcs = svcOf(top.m.id).slice(0, 3);
 acts.push('まず、申し込みに要る書類をそろえてください。' + top.m.name + 'に必要なのは「' + top.m.docs + '」です。複数社で使い回せる共通分は、この下の一覧にまとめました。');
-let a2 = '次に、' + top.m.name + 'から当たってください。';
-if(topSvcs.length) a2 += '候補は ' + topSvcs.map(s => s.name).join('、') + ' です。';
-if(maxD2 <= 7) a2 += '期限まで7日以内です。見積もりの依頼は今日中に出してください。';
+let a2 = '次に、' + top.m.name + 'の対象条件と、支払いまでに実際に着金するかを確認してください。';
+if(topSvcs.length) a2 += '公表条件から確認する候補は ' + topSvcs.map(s => s.name).join('、') + ' です。';
+if(maxD2 <= 7) a2 += '期限まで7日以内です。着金日が未確定の資金は支払いの原資に数えず、既存の入金予定や支払い条件を先に確認してください。';
 if(maxD2 <= 7 && shownFlat.length > 1) a2 += '返事を待つ間に、2番目の ' + shownFlat[1].m.name + ' にも声をかけてください。';
 acts.push(a2);
 acts.push('相談が必要な場合だけ、下のフォームから診断結果を添えてMELSYに送信できます。');
