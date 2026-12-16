@@ -474,31 +474,47 @@ footer.site .fname{font-weight:900;color:var(--primary);font-size:15px;letter-sp
 
 <section id="sim">
 <p class="eyebrow dark">SIMULATOR</p>
-<h2 class="sec">金額を入れると、手取りの目安が出ます</h2>
-<p class="sec-sub">手法ごとに、費用の違いで手取りがどれだけ変わるかの概算です。費用は、要確認、契約方式の合わないサービス、仲介・紹介などを除き、費用種別の公表表記と、請求書カード払い・B2B掛け払いでは支払う側か請求する側かで分け、表示した区分で確定した下限と上限を公表しているサービスの中央値から計算しています。注記付き公表と月率など性質の違う費用は含めていません。実際の費用は審査と条件で変わります。</p>
+<h2 class="sec">公表料率と、お金の動きを確認する</h2>
+<p class="sec-sub">必要な日に手元のお金で支払えるなら、追加の調達は不要です。資金化・支払いの繰り延べ・借入は仕組みが違います。表は手法別の参考情報で、安い順ではありません。</p>
 <div class="sim-form">
-<label>調達したい金額 <input id="sim-amt" type="number" value="300" min="1" style="width:110px"> 万円</label>
-<label>借りる場合の期間 <select id="sim-term"><option value="6">6か月</option><option value="12" selected>12か月</option><option value="24">24か月</option><option value="36">36か月</option></select></label>
+<label>参考額（請求書の額面・支払額） <input id="sim-amt" type="number" value="300" min="1" step="any" style="width:110px"> 万円</label>
 <button class="btn btn-sub btn-sm" type="button" onclick="simCalc()">計算する</button>
 </div>
-<div class="tblwrap"><table class="wide"><tr><th>手法</th><th style="text-align:right">費用の目安</th><th style="text-align:right">手取りの目安</th></tr><tbody id="sim-rows"><tr><td><b>診療報酬・介護報酬ファクタリング（手数料）</b><br><span class="note">手数料の中央値 0.8〜1%（1回）／公表 8件</span></td><td style="text-align:right">2.4〜3.0万円</td><td style="text-align:right"><b>297.0〜297.6万円</b></td></tr><tr><td><b>信用保証協会付き融資（保証料率）</b><br><span class="note">保証料率の中央値 0.45〜1.9%（期間で計算）／公表 18件</span></td><td style="text-align:right">1.4〜5.7万円</td><td style="text-align:right"><b>294.3〜298.6万円</b></td></tr><tr><td><b>制度融資（金利）</b><br><span class="note">金利の中央値 1.62〜2.42%（期間で計算）／公表 8件</span></td><td style="text-align:right">4.9〜7.3万円</td><td style="text-align:right"><b>292.7〜295.1万円</b></td></tr><tr><td><b>請求書カード払い・B2B掛け払い（支払う側の決済手数料）</b><br><span class="note">支払う側の決済手数料の中央値 3〜3%（1回）／公表 7件</span></td><td style="text-align:right">9.0〜9.0万円</td><td style="text-align:right"><b>291.0〜291.0万円</b></td></tr><tr><td><b>請求書カード払い・B2B掛け払い（支払う側の手数料）</b><br><span class="note">支払う側の手数料の中央値 3〜3%（1回）／公表 8件</span></td><td style="text-align:right">9.0〜9.0万円</td><td style="text-align:right"><b>291.0〜291.0万円</b></td></tr><tr><td><b>日本政策金融公庫の融資（金利）</b><br><span class="note">金利の中央値 3.2〜3.95%（期間で計算）／公表 21件</span></td><td style="text-align:right">9.6〜11.8万円</td><td style="text-align:right"><b>288.1〜290.4万円</b></td></tr><tr><td><b>ファクタリング（2社間）（手数料）</b><br><span class="note">手数料の中央値 2〜10%（1回）／公表 45件</span></td><td style="text-align:right">6.0〜30.0万円</td><td style="text-align:right"><b>270.0〜294.0万円</b></td></tr><tr><td><b>銀行融資（プロパー）（金利）</b><br><span class="note">金利の中央値 4.8〜14.3%（期間で計算）／公表 27件</span></td><td style="text-align:right">14.4〜42.9万円</td><td style="text-align:right"><b>257.1〜285.6万円</b></td></tr><tr><td><b>事業者向けカードローン（金利）</b><br><span class="note">金利の中央値 5〜14.5%（期間で計算）／公表 5件</span></td><td style="text-align:right">15.0〜43.5万円</td><td style="text-align:right"><b>256.5〜285.0万円</b></td></tr><tr><td><b>ノンバンクのビジネスローン（実質年率）</b><br><span class="note">実質年率の中央値 6〜15%（期間で計算）／公表 5件</span></td><td style="text-align:right">18.0〜45.0万円</td><td style="text-align:right"><b>255.0〜282.0万円</b></td></tr><tr><td><b>クラウドファンディング（購入型・融資型）（手数料）</b><br><span class="note">手数料の中央値 16〜18.5%（1回）／公表 6件</span></td><td style="text-align:right">48.0〜55.5万円</td><td style="text-align:right"><b>244.5〜252.0万円</b></td></tr></tbody></table></div>
-<p class="note">金利と保証料率の手法は、選んだ期間で借りた場合の総額で計算しています。信用保証協会付き融資は表示した保証料の区分だけで、融資の金利は含みません。手数料の手法は1回分です。期日までの日数で決まる手形割引と電子記録債権の売却は出していません。対象が5件未満の区分は、中央値が安定しないため出していません。</p>
+<p id="sim-status" class="note" role="status"></p>
+<div class="tblwrap" tabindex="0" role="region" aria-label="手法別の公表料率と資金への影響"><table class="wide"><thead><tr><th scope="col">手法</th><th scope="col" style="text-align:right">公表料率・費用の一部</th><th scope="col" style="text-align:right">資金への影響</th></tr></thead><tbody id="sim-rows"><tr><td><b>ファクタリング（2社間）（手数料）</b><br><span class="note">公表 2〜10%（中央値・45件）</span></td><td style="text-align:right">6〜30万円<br><span class="note">手数料分のみ</span></td><td style="text-align:right"><b>270〜294万円<br><span class="note">手数料差引後・仮</span></b></td></tr><tr><td><b>診療報酬・介護報酬ファクタリング（手数料）</b><br><span class="note">公表 0.8〜1%（中央値・8件）</span></td><td style="text-align:right">2.4〜3万円<br><span class="note">手数料分のみ</span></td><td style="text-align:right"><b>297〜297.6万円<br><span class="note">手数料差引後・仮</span></b></td></tr><tr><td><b>請求書カード払い・B2B掛け払い（支払う側の手数料）</b><br><span class="note">公表 3%（中央値・8件）</span></td><td style="text-align:right">9万円<br><span class="note">料率分のみ</span></td><td style="text-align:right"><b>取引先へ支払い<br><span class="note">自社への入金なし</span></b></td></tr><tr><td><b>請求書カード払い・B2B掛け払い（支払う側の決済手数料）</b><br><span class="note">公表 3%（中央値・7件）</span></td><td style="text-align:right">9万円<br><span class="note">料率分のみ</span></td><td style="text-align:right"><b>取引先へ支払い<br><span class="note">自社への入金なし</span></b></td></tr><tr><td><b>ノンバンクのビジネスローン（実質年率）</b><br><span class="note">公表 6〜15%（中央値・5件）</span></td><td style="text-align:right">6〜15%</td><td style="text-align:right"><b>着金額は未試算</b></td></tr><tr><td><b>事業者向けカードローン（金利）</b><br><span class="note">公表 5〜14.5%（中央値・5件）</span></td><td style="text-align:right">5〜14.5%</td><td style="text-align:right"><b>着金額は未試算</b></td></tr><tr><td><b>制度融資（金利）</b><br><span class="note">公表 1.62〜2.42%（中央値・8件）</span></td><td style="text-align:right">1.62〜2.42%</td><td style="text-align:right"><b>着金額は未試算</b></td></tr><tr><td><b>日本政策金融公庫の融資（金利）</b><br><span class="note">公表 3.2〜3.95%（中央値・21件）</span></td><td style="text-align:right">3.2〜3.95%</td><td style="text-align:right"><b>着金額は未試算</b></td></tr><tr><td><b>銀行融資（プロパー）（金利）</b><br><span class="note">公表 4.8〜14.3%（中央値・27件）</span></td><td style="text-align:right">4.8〜14.3%</td><td style="text-align:right"><b>着金額は未試算</b></td></tr><tr><td><b>信用保証協会付き融資（保証料率）</b><br><span class="note">公表 0.45〜1.9%（中央値・18件）</span></td><td style="text-align:right">0.45〜1.9%<br><span class="note">保証料率のみ</span></td><td style="text-align:right"><b>着金額は未試算</b></td></tr><tr><td><b>クラウドファンディング（購入型・融資型）（手数料）</b><br><span class="note">公表 16〜18.5%（中央値・6件）</span></td><td style="text-align:right">16〜18.5%</td><td style="text-align:right"><b>方式別に確認</b></td></tr></tbody></table></div>
+<p class="note">ファクタリングは額面全額を1回売却し、表示の手数料だけを差し引く仮計算です。実際の料率・登記や振込などの費用・買取対象額は見積書で確認してください。売却分は後日の自社入金に数えません。</p>
+<p class="note">支払う側のカード払いは取引先への支払いに使い、自社の引落日を後ろにずらす仕組みです。自社口座に入金はありません。表の金額は公表料率分だけです。実際の引落日と総費用は別に確認してください。</p>
+<p class="note">借入・信用保証は公表料率のみです。計算方法、返済条件、先引き費用が分からないため、着金額や期間全体の費用は試算しません。保証料率は借入金利を含みません。クラウドファンディングは方式ごとに費用が異なるため、手取りは試算しません。</p>
+<p class="note">料率は、条件をそろえられる5件以上の掲載情報から、下限と上限を別々に集計した中央値です。個別の適用条件ではありません。日数で費用が変わる手形割引・電子記録債権は対象外です。</p>
 </section>
 <script>
-const SIM = [{"name": "診療報酬・介護報酬ファクタリング（手数料）", "type": "fee", "ft": "手数料", "lo": 0.8, "hi": 1.0, "n": 8}, {"name": "信用保証協会付き融資（保証料率）", "type": "rate", "ft": "保証料率", "lo": 0.45, "hi": 1.9, "n": 18}, {"name": "制度融資（金利）", "type": "rate", "ft": "金利", "lo": 1.62, "hi": 2.42, "n": 8}, {"name": "請求書カード払い・B2B掛け払い（支払う側の決済手数料）", "type": "fee", "ft": "支払う側の決済手数料", "lo": 3.0, "hi": 3.0, "n": 7}, {"name": "請求書カード払い・B2B掛け払い（支払う側の手数料）", "type": "fee", "ft": "支払う側の手数料", "lo": 3.0, "hi": 3.0, "n": 8}, {"name": "日本政策金融公庫の融資（金利）", "type": "rate", "ft": "金利", "lo": 3.2, "hi": 3.95, "n": 21}, {"name": "ファクタリング（2社間）（手数料）", "type": "fee", "ft": "手数料", "lo": 2.0, "hi": 10.0, "n": 45}, {"name": "銀行融資（プロパー）（金利）", "type": "rate", "ft": "金利", "lo": 4.8, "hi": 14.3, "n": 27}, {"name": "事業者向けカードローン（金利）", "type": "rate", "ft": "金利", "lo": 5.0, "hi": 14.5, "n": 5}, {"name": "ノンバンクのビジネスローン（実質年率）", "type": "rate", "ft": "実質年率", "lo": 6.0, "hi": 15.0, "n": 5}, {"name": "クラウドファンディング（購入型・融資型）（手数料）", "type": "fee", "ft": "手数料", "lo": 16.0, "hi": 18.5, "n": 6}];
+const SIM = [{"name": "ファクタリング（2社間）（手数料）", "type": "factoring", "ft": "手数料", "lo": 2.0, "hi": 10.0, "n": 45}, {"name": "診療報酬・介護報酬ファクタリング（手数料）", "type": "factoring", "ft": "手数料", "lo": 0.8, "hi": 1.0, "n": 8}, {"name": "請求書カード払い・B2B掛け払い（支払う側の手数料）", "type": "payer", "ft": "支払う側の手数料", "lo": 3.0, "hi": 3.0, "n": 8}, {"name": "請求書カード払い・B2B掛け払い（支払う側の決済手数料）", "type": "payer", "ft": "支払う側の決済手数料", "lo": 3.0, "hi": 3.0, "n": 7}, {"name": "ノンバンクのビジネスローン（実質年率）", "type": "rate", "ft": "実質年率", "lo": 6.0, "hi": 15.0, "n": 5}, {"name": "事業者向けカードローン（金利）", "type": "rate", "ft": "金利", "lo": 5.0, "hi": 14.5, "n": 5}, {"name": "制度融資（金利）", "type": "rate", "ft": "金利", "lo": 1.62, "hi": 2.42, "n": 8}, {"name": "日本政策金融公庫の融資（金利）", "type": "rate", "ft": "金利", "lo": 3.2, "hi": 3.95, "n": 21}, {"name": "銀行融資（プロパー）（金利）", "type": "rate", "ft": "金利", "lo": 4.8, "hi": 14.3, "n": 27}, {"name": "信用保証協会付き融資（保証料率）", "type": "guarantee", "ft": "保証料率", "lo": 0.45, "hi": 1.9, "n": 18}, {"name": "クラウドファンディング（購入型・融資型）（手数料）", "type": "other", "ft": "手数料", "lo": 16.0, "hi": 18.5, "n": 6}];
 function simCalc(){
-  const amt = parseFloat(document.getElementById('sim-amt').value) || 0;
-  const months = parseInt(document.getElementById('sim-term').value) || 12;
-  const rows = SIM.map(m => {
-    let lo, hi;
-    if(m.type === 'rate'){ lo = amt * m.lo / 100 * months / 12; hi = amt * m.hi / 100 * months / 12; }
-    else { lo = amt * m.lo / 100; hi = amt * m.hi / 100; }
-    return {m, lo, hi};
-  }).sort((a, b) => a.hi - b.hi);
-  document.getElementById('sim-rows').innerHTML = rows.map(r =>
-    '<tr><td><b>' + r.m.name + '</b><br><span class="note">' + r.m.ft + 'の中央値 ' + r.m.lo + '〜' + r.m.hi + '%' + (r.m.type === 'rate' ? '（期間で計算）' : '（1回）') + '／公表 ' + r.m.n + '件</span></td>' +
-    '<td style="text-align:right">' + r.lo.toFixed(1) + '〜' + r.hi.toFixed(1) + '万円</td>' +
-    '<td style="text-align:right"><b>' + (amt - r.hi).toFixed(1) + '〜' + (amt - r.lo).toFixed(1) + '万円</b></td></tr>').join('');
+  const amt = Number(document.getElementById('sim-amt').value);
+  const valid = Number.isFinite(amt) && amt >= 1 && amt <= Number.MAX_SAFE_INTEGER / 10000;
+  const fmt = n => n.toFixed(2).replace(/\.?0+$/, '');
+  const pair = (a,b,unit) => fmt(a) + (fmt(a) === fmt(b) ? '' : '〜' + fmt(b)) + unit;
+  const escSim = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  document.getElementById('sim-status').textContent = valid ? '参考額を反映しました。' : '1万円以上の有効な参考額を入力してください。金額は表示していません。';
+  document.getElementById('sim-rows').innerHTML = SIM.map(m => {
+    const pct = pair(m.lo,m.hi,'%');
+    const percentFee = () => pair(amt * (m.lo / 100), amt * (m.hi / 100),'万円');
+    let cost = pct, effect = '方式別に確認';
+    if(m.type === 'factoring'){
+      cost = valid ? percentFee() + '<br><span class="note">手数料分のみ</span>' : pct;
+      effect = valid && m.hi < 100 ? pair(amt * (1 - m.hi / 100), amt * (1 - m.lo / 100),'万円') + '<br><span class="note">手数料差引後・仮</span>' : '受取額は未試算';
+    } else if(m.type === 'payer'){
+      cost = valid ? percentFee() + '<br><span class="note">料率分のみ</span>' : pct;
+      effect = '取引先へ支払い<br><span class="note">自社への入金なし</span>';
+    } else if(m.type === 'guarantee'){
+      cost += '<br><span class="note">保証料率のみ</span>';
+      effect = '着金額は未試算';
+    } else if(m.type === 'rate'){
+      effect = '着金額は未試算';
+    }
+    return '<tr><td><b>' + escSim(m.name) + '</b><br><span class="note">公表 ' + pct + '（中央値・' + m.n + '件）</span></td>'
+      + '<td style="text-align:right">' + cost + '</td><td style="text-align:right"><b>' + effect + '</b></td></tr>';
+  }).join('');
 }
 </script>
 
