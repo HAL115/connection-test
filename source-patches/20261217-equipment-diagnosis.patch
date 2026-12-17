@@ -1,0 +1,22 @@
+--- a/build.py
++++ b/build.py
+@@ -2051,5 +2051,6 @@
+ for(const m of METHODS){
+ if(!ids.includes(m.id)) continue;
+-if(ans.tax && ans.tax!== 'none' && TAX_NG.includes(m.id)) unfit1.push([m, '税金・社会保険料の滞納がある場合、納税証明書の提出が必要な公的な融資や補助は対象外になります。分納中の場合も、同じ扱いの制度が大半です。']);
++if(m.id === 'M12') unfit1.push([m, '通常の設備リース・割賦は自社口座への入金がなく、支払いに使う現金の候補から除きます。']);
++else if(ans.tax && ans.tax!== 'none' && TAX_NG.includes(m.id)) unfit1.push([m, '税金・社会保険料の滞納がある場合、納税証明書の提出が必要な公的な融資や補助は対象外になります。分納中の場合も、同じ扱いの制度が大半です。']);
+ else if(m.id === 'M16' &&!(ans.biz === 'medical' || ans.cp === 'public')) unfit1.push([m, '診療・介護・調剤報酬の債権を使う手法です。医療・介護以外の事業では使えません。']);
+ else if(['M11','M17'].includes(m.id) && ans.cp &&!hasArv()) unfit1.push([m, '手形や電子記録債権を持っている場合の手法です。請求書の売掛金では使えません。']);
+@@ -2225,9 +2226,10 @@
+ + ' ' + shownData.map(d => d.name + '：' + (d.svcs.join('、') || '候補なし')).join('／')
+ + ' ' + unfitNames.join('、') + (pendingNames.length? ' ' + pendingNames.join('、'): '');
++h += '<p class="note"><b>新しい設備を導入する場合</b>　<a href="methods/リースと割賦.html">設備リース・割賦の比較</a>で、納品・検収日、初回支払日、支払総額を確認してください。給与・仕入代金に使える現金は自社口座に入りません。</p>';
+ const chips = stateRows.filter(r => r[1]).map(r => '<span class="chip">' + r[0] + '：' + r[1] + '</span>').join('');
+ if(shownFlat.length){
+ const top = shownFlat.slice(0, 3);
+ h += '<div class="result-top"><p class="note" style="margin:0 0 4px">チェックの結果（全' + METHODS.length + '手法を確認）</p>'
+-+ '<h3>申し込む順番はの' + shownFlat.length + '件です</h3>'
+++ '<h3>確認する候補は' + shownFlat.length + '件です</h3>'
+ + '<ol>' + top.map(x => '<li><b>' + x.m.name + '</b>（' + TIER_SHORT[x.t] + '）' + (x.isA? ' <span class="badge">可能性が高い</span>': '') + (x.m._maybe? ' <span class="badge low">最短では間に合うが確実ではない</span>': '') + '</li>').join('') + '</ol>'
+ + '<p style="margin:6px 0 10px">費用の低い系統から順に並べました。各手法の候補の会社と申し込み先はこの下にあります。外れた手法と理由は末尾にまとめました。' + (partial && pendingNames.length? 'まだ確認していない手法が' + pendingNames.length + '件あります。続きの質問に答えると、その分も判定できます。': '') + '</p>'
