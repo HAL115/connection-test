@@ -1097,7 +1097,7 @@ function renderRows(){
     }
     h += '</div>';
     const rest = lastRows.length - shownCount;
-    if(rest > 0) h += '<div class="more-row"><button class="btn btn-sub" onclick="moreRows()">残り ' + rest + ' 件を表示する</button></div>';
+    if(rest > 0) h += '<div class="more-row"><button class="btn btn-sub" onclick="moreRows()">次の ' + Math.min(rest, 15) + ' 件を表示（残り ' + rest + ' 件）</button></div>';
   }
   document.getElementById('search-result').innerHTML = h;
 }
