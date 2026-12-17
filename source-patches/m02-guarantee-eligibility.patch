@@ -1,0 +1,7 @@
+--- a/site/build_pages.py
++++ b/site/build_pages.py
+@@ -1058,2 +1058,4 @@
+ """
++    if mid == 'M02':
++        body = body.replace('向く状態は「銀行との取引が浅い／創業期／担保が乏しい」です。', 'まず、事業所を管轄する協会で、業種・企業規模・資金使途を確認してください。法人の規模要件は原則、業種別の資本金か常時使用する従業員数のどちらかで判定します。個人事業主は従業員数で確認します。対象資金は事業の運転資金・設備資金です。制度によって業歴の条件もあります。<a href="https://www.zenshinhoren.or.jp/guarantee-system/riyojoken/">全国信用保証協会連合会の利用条件</a>を確認し、該当する制度を表で比較してください。</p><p>', 1)
+     slug = f'methods/{build.mslug(mid)}.html'
