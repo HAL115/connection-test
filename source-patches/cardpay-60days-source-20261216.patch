@@ -1,0 +1,7 @@
+--- a/site/build_pages.py
++++ b/site/build_pages.py
+@@ -2170,3 +2170,4 @@
+ {_chk_line}
+ <p>{esc(_intro_c)}</p>
++{'<section><h2>取引先への振込日と、自社の引落日を確認する</h2><p>請求書カード払いで振り込まれるのは取引先の口座です。自社口座への入金はありません。請求書の支払期日までに取引先が受け取れるか、受付締切と振込予定日を確認してください。</p><p>次に、カードの締め日と実際の引落日を明細で確認します。たとえば請求額30万円、見積もり上の税込手数料が1万円なら、後日の支出は計31万円です。他の引落予定も足して、その日に口座残高が足りるか確かめてください。</p><p>仕組みの出典：<a href="https://biz.moneyforward.com/agreement/invoice-card-pay/">マネーフォワードの利用規約第6条</a>・<a href="https://www.saisoncard.co.jp/credictionary/business/service_navi/service/shiharai.html">セゾンの支払い.com解説</a></p></section>' if _cslug == 'cardpay-60days' else ''}
+ {_cmp_table}
