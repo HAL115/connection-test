@@ -13,7 +13,7 @@
              _intro_c += ' 口コミの件数は人気の目安であり、条件の良さではありません。費用の上限を確認できないサービスは同値の中で後ろに置き、最後はサービスIDの順で固定します。広告や提携の有無は並びに入れていません。'
          else:
              _intro_c += ' ' + build.CONDITION_ORDER_NOTE
-+        card_timing = {"S204":"指定先への振込は最短60分（公表目安）","S195":"申請翌日から数えて3営業日目以降を指定","S206":"お急ぎ振込は営業日11時59分までの登録で当日が最短","S1182":"「支払中」表示後、土日祝を除く2営業日以内に振込手続き"} if _cslug == 'cardpay-60days' else {}
++        card_timing = {"S204":"指定先への振込は最短60分（公表目安）","S195":"営業日18時59分（日本時間）までの申請は最短2営業日後、それ以外は3営業日後以降の振込日を選択できます。","S206":"お急ぎ振込は営業日11時59分までの登録で当日が最短","S1182":"「支払中」表示後、土日祝を除く2営業日以内に振込手続き"} if _cslug == 'cardpay-60days' else {}
 +        timing_label = '取引先への振込目安' if card_timing else '期間'
 +        def cut_timing(service):
 +            return card_timing.get(service['id'], '振込予定日は個別確認') if card_timing else _speed_text(service)
