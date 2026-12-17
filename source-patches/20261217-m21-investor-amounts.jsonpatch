@@ -1,0 +1,162 @@
+[
+  {
+    "op": "test",
+    "path": "/services/191/id",
+    "value": "S192"
+  },
+  {
+    "op": "replace",
+    "path": "/services/191/amt_lo",
+    "value": ""
+  },
+  {
+    "op": "add",
+    "path": "/services/191/funding_role",
+    "value": "investor"
+  },
+  {
+    "op": "add",
+    "path": "/services/191/funding_amount_verified",
+    "value": false
+  },
+  {
+    "op": "test",
+    "path": "/services/1122/id",
+    "value": "S1123"
+  },
+  {
+    "op": "replace",
+    "path": "/services/1122/amt_lo",
+    "value": ""
+  },
+  {
+    "op": "add",
+    "path": "/services/1122/funding_role",
+    "value": "investor"
+  },
+  {
+    "op": "add",
+    "path": "/services/1122/funding_amount_verified",
+    "value": false
+  },
+  {
+    "op": "test",
+    "path": "/services/1125/id",
+    "value": "S1126"
+  },
+  {
+    "op": "replace",
+    "path": "/services/1125/amt_lo",
+    "value": ""
+  },
+  {
+    "op": "add",
+    "path": "/services/1125/funding_role",
+    "value": "investor"
+  },
+  {
+    "op": "add",
+    "path": "/services/1125/funding_amount_verified",
+    "value": false
+  },
+  {
+    "op": "test",
+    "path": "/services/1128/id",
+    "value": "S1129"
+  },
+  {
+    "op": "replace",
+    "path": "/services/1128/amt_lo",
+    "value": ""
+  },
+  {
+    "op": "add",
+    "path": "/services/1128/funding_role",
+    "value": "investor"
+  },
+  {
+    "op": "add",
+    "path": "/services/1128/funding_amount_verified",
+    "value": false
+  },
+  {
+    "op": "test",
+    "path": "/services/1130/id",
+    "value": "S1131"
+  },
+  {
+    "op": "replace",
+    "path": "/services/1130/amt_lo",
+    "value": ""
+  },
+  {
+    "op": "add",
+    "path": "/services/1130/funding_role",
+    "value": "investor"
+  },
+  {
+    "op": "add",
+    "path": "/services/1130/funding_amount_verified",
+    "value": false
+  },
+  {
+    "op": "test",
+    "path": "/services/1131/id",
+    "value": "S1132"
+  },
+  {
+    "op": "replace",
+    "path": "/services/1131/amt_lo",
+    "value": ""
+  },
+  {
+    "op": "add",
+    "path": "/services/1131/funding_role",
+    "value": "investor"
+  },
+  {
+    "op": "add",
+    "path": "/services/1131/funding_amount_verified",
+    "value": false
+  },
+  {
+    "op": "test",
+    "path": "/services/1132/id",
+    "value": "S1133"
+  },
+  {
+    "op": "replace",
+    "path": "/services/1132/amt_lo",
+    "value": ""
+  },
+  {
+    "op": "add",
+    "path": "/services/1132/funding_role",
+    "value": "investor"
+  },
+  {
+    "op": "add",
+    "path": "/services/1132/funding_amount_verified",
+    "value": false
+  },
+  {
+    "op": "test",
+    "path": "/services/183/id",
+    "value": "S184"
+  },
+  {
+    "op": "replace",
+    "path": "/services/183/amt_lo",
+    "value": ""
+  },
+  {
+    "op": "add",
+    "path": "/services/183/funding_role",
+    "value": "investor"
+  },
+  {
+    "op": "add",
+    "path": "/services/183/funding_amount_verified",
+    "value": false
+  }
+]
