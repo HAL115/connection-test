@@ -1332,7 +1332,10 @@ _tool_js = """
 <h1>サービス比較ツール</h1>
 <p>気になるサービスを最大4つまで選ぶと、条件を横並びで比べられます。手法をまたいだ比較もできます。数字は各社の公式の公表に基づきます。</p>
 __PR__
+<p>見積書で費用総額と手取りを確認し、必要な支払日に実際の入金が間に合うか比べてください。</p>
+<label for="tq">サービス名・会社名・手法で検索</label>
 <input class="tool-search" id="tq" type="search" placeholder="サービス名・会社名・手法で探す" autocomplete="off">
+<button type="button" id="tclear" hidden>検索を解除</button><p role="status" id="tcount"></p><p role="status" id="tselected"></p>
 <div class="tool-results" id="tres"></div>
 <div class="tool-sel" id="tsel"></div>
 <div class="tblwrap"><table class="wide" id="ttbl"></table></div>
@@ -1344,6 +1347,8 @@ var sel = [];
 var ROWS = [['運営会社','ent'],['手法','mid'],['費用','fee'],['入金スピード','spd'],['金額','amt'],['契約方式','con'],['償還請求権','rec'],['債権譲渡登記','reg'],['オンライン完結','onl'],['透明性スコア','sc'],['Google口コミ','rv']];
 function byId(id){ for (var i=0;i<DATA.length;i++) if (DATA[i].id===id) return DATA[i]; return null; }
 function render(){
+  document.getElementById('tselected').textContent = '選択中 '+sel.length+' / 4件'+(sel.length===4?'。追加するには選択中のサービスを外してください。':'');
+  updateResults();
   var chips = document.getElementById('tsel');
   chips.innerHTML = sel.map(function(id){ var d=byId(id); return '<span class="tool-chip">'+d.name+'<button data-rm="'+id+'" aria-label="外す">×</button></span>'; }).join('');
   var tbl = document.getElementById('ttbl');
@@ -1355,15 +1360,20 @@ function render(){
   chips.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ sel = sel.filter(function(x){ return x !== b.getAttribute('data-rm'); }); render(); }; });
 }
 var q = document.getElementById('tq');
-q.addEventListener('input', function(){
+function updateResults(){
   var v = q.value.trim().toLowerCase(); var box = document.getElementById('tres');
-  if (!v){ box.innerHTML=''; return; }
-  var hits = DATA.filter(function(d){ return (d.name+' '+d.ent+' '+d.mid).toLowerCase().indexOf(v) >= 0 && sel.indexOf(d.id) < 0; }).slice(0, 12);
-  box.innerHTML = hits.map(function(d){ return '<button class="tool-hit" data-add="'+d.id+'"><span>'+d.name+'<small>（'+d.ent+'／'+d.mid+'）</small></span><span class="tool-add">＋ 追加</span></button>'; }).join('') || '<p class="note">見つかりませんでした。</p>';
-  box.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ if (sel.length >= 4){ alert('比べられるのは4つまでです'); return; } sel.push(b.getAttribute('data-add')); q.value=''; box.innerHTML=''; render(); }; });
-});
+  var count = document.getElementById('tcount');
+  document.getElementById('tclear').hidden = !v;
+  if (!v){ box.innerHTML=''; count.textContent='全'+DATA.length+'件から検索できます。'; return; }
+  var hits = DATA.filter(function(d){ return (d.name+' '+d.ent+' '+d.mid).toLowerCase().indexOf(v) >= 0 && sel.indexOf(d.id) < 0; });
+  count.textContent = hits.length+'件一致（最大12件表示）';
+  box.innerHTML = hits.slice(0,12).map(function(d){ return '<button class="tool-hit" data-add="'+d.id+'"><span>'+d.name+'<small>（'+d.ent+'／'+d.mid+'）</small></span><span class="tool-add">＋ 追加</span></button>'; }).join('') || '<p class="note">見つかりませんでした。</p>';
+  box.querySelectorAll('button').forEach(function(b){ b.disabled = sel.length >= 4; b.onclick = function(){ if (sel.length >= 4) return; sel.push(b.getAttribute('data-add')); q.value=''; box.innerHTML=''; render(); }; });
+}
+q.addEventListener('input', updateResults);
+document.getElementById('tclear').onclick = function(){ q.value=''; updateResults(); q.focus(); };
 var pre = new URLSearchParams(location.search).get('s');
-if (pre){ sel = pre.split(',').filter(function(id){ return byId(id); }).slice(0,4); }
+if (pre){ sel = pre.split(',').filter(function(id,i,ids){ return ids.indexOf(id)===i && byId(id); }).slice(0,4); }
 render();
 </script>
 """
