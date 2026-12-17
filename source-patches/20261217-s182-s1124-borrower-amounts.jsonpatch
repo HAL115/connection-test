@@ -1,0 +1,32 @@
+[
+  {
+    "op": "test",
+    "path": "/services/181/id",
+    "value": "S182"
+  },
+  {
+    "op": "test",
+    "path": "/services/181/amt_lo",
+    "value": "10000"
+  },
+  {
+    "op": "replace",
+    "path": "/services/181/amt_lo",
+    "value": ""
+  },
+  {
+    "op": "test",
+    "path": "/services/1123/id",
+    "value": "S1124"
+  },
+  {
+    "op": "test",
+    "path": "/services/1123/amt_lo",
+    "value": "20000"
+  },
+  {
+    "op": "replace",
+    "path": "/services/1123/amt_lo",
+    "value": ""
+  }
+]
