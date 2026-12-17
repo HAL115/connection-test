@@ -1,0 +1,35 @@
+--- a/site/build_pages.py
++++ b/site/build_pages.py
+@@ -1516,6 +1516,23 @@
+                        f'<p>運営会社の{esc(s["entity"])}については、集計できた口コミはまだありません。</p>'
+                        '<p>当サイトは口コミの投稿を受け付けていないため、利用者の声の本文は掲載していません。評判を判断する材料として、このページの条件の内訳と、運営会社そのものの公表を確認してください。</p>'
+                        f'<p><a href="../companies/{s["entity_id"].lower()}.html">{esc(s["entity"])}の会社情報を見る</a></p>') if s.get('entity_id') else ''
++    if sid == 'S536' and not (ended or dup or out or _unc):
++        notice = '通常は売掛先へ通知しません。入金遅延など規約違反に当たる場合は売掛先へ状況を確認する可能性があります。'
++        fee = '公表利用料は5〜20%。実際の受取額と振込日、売掛先から入金後に送金する額と期日を見積書で確認してください。'
++        timing = '申込は24時間。審査は平日10〜17時（日本時間）。審査回答は最短10分、入金は最短30分で、予定日は個別に確認してください。'
++        plans = '個人事業主は10・20・30万円、法人は30・50・100万円です。'
++        eligible = '期日まで35日以内の請求書が対象で通常は1件です。業種の記載範囲が公式案内と規約第3条で異なるため申込前に確認してください。'
++        _review_svc = _review_svc.replace('<h2>', '<h2 id="reviews">', 1)
++        if _review_svc:
++            intro_text += ' <a href="#reviews">運営会社の口コミ集計を見る</a>。提供会社が紹介する体験談は集計外です。'
++        _concl_s = f'<div class="concl-box"><b>契約前に確認する費用と入金予定</b><p>{fee}</p></div>'
++        rows = kv_table([('運営会社', '<a href="../companies/c437.html">株式会社マネーライン</a>'),
++                         ('利用料', fee), ('受付・審査・入金', timing), ('プラン', plans),
++                         ('対象の請求書と業種', eligible), ('必要書類', esc(s['docs']))])
++        features = f'<h2>売掛先への通知と請求書の条件</h2><p>{notice}{eligible}</p><p><a href="https://moneyline.jp/contract.php">利用規約第3条</a></p>'
++        _faq_pairs = [('売掛先に通知されますか', notice), ('審査と入金はいつですか', timing),
++                      ('プランと利用料はいくらですか', plans + fee), ('対象の請求書は何ですか', eligible)]
++        faq_html = '<h2>よくある質問</h2>' + ''.join(f'<h3>{esc(q)}</h3><p>{esc(a)}</p>' for q, a in _faq_pairs)
+     body = f"""
+ <p class="note"><a href="../index.html">トップ</a> ／ サービス ／ {esc(_display_name)}{_status_label(s)}</p>
+ <h1>{_logo(s.get('entity_id'))}{esc(_display_name)}</h1>
+@@ -1558,6 +1575,8 @@
+               'areaServed': 'JP', 'url': build.BASE_URL + slug}
+     if s['features']:
+         svc_ld['description'] = _clean_public_text(s['features'])[:200]
++    if sid == 'S536' and not (ended or dup or out or _unc):
++        svc_ld['description'] = notice + eligible
+     _srv2 = build.eligible_review(s.get('entity_id') or '')
+     if _srv2 and _srv2.get('count') and not (ended or dup or out):
+         svc_ld['aggregateRating'] = {'@type': 'AggregateRating', 'ratingValue': _srv2['rating'], 'reviewCount': _srv2['count']}
