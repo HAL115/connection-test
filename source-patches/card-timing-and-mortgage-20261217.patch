@@ -1,0 +1,52 @@
+--- a/site/build_pages.py
++++ b/site/build_pages.py
+@@ -1056,6 +1056,8 @@
+ {build.sheet_block('../')}
+ <p><a href="../index.html#methods">手法ガイドの一覧へ戻る</a></p>
+ """
++    if mid == 'M09':
++        body = body.replace('<h2>必要書類</h2>', '<section><h2>法人の不動産に先順位の抵当権があるとき</h2><p>登記事項証明書で物件の所有者と担保の順位を確認し、既存の借入先から直近の残高資料を用意します。極度額や登記上の債権額だけでは、現在の借入残高は分かりません。</p><p>AGビジネスサポートの不動産担保カードローンは、土地・建物を対象に抵当順位を問わず、法人契約では原則として代表者の連帯保証が必要です。他の商品の条件は個別に確認してください。申込前に、先順位の借入を残せるか、借換えが必要か、登記費用などを引いた後にいくら事業に使えるかを窓口で確かめましょう。</p><p><a href="https://www.aiful-bf.co.jp/conditions/pdf/real_estate_card.pdf">AGビジネスサポートの貸付条件</a>（12月17日確認）</p></section>' + '<h2>必要書類</h2>')
+     slug = f'methods/{build.mslug(mid)}.html'
+     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+         {'@type': 'Question', 'name': f'{m["name"]}とは何ですか', 'acceptedAnswer': {'@type': 'Answer', 'text': m['def']}},
+@@ -1939,16 +1941,22 @@
+             _intro_c += ' 口コミの件数は人気の目安であり、条件の良さではありません。費用の上限を確認できないサービスは同値の中で後ろに置き、最後はサービスIDの順で固定します。広告や提携の有無は並びに入れていません。'
+         else:
+             _intro_c += ' ' + build.CONDITION_ORDER_NOTE
++        card_timing = {"S204":"指定先への振込は最短60分（公表目安）","S195":"申請翌日から数えて3営業日目以降を指定","S206":"お急ぎ振込は営業日11時59分までの登録で当日が最短","S1182":"「支払中」表示後、土日祝を除く2営業日以内に振込手続き"} if _cslug == 'cardpay-60days' else {}
++        timing_label = '取引先への振込目安' if card_timing else '期間'
++        def cut_timing(service):
++            return card_timing.get(service['id'], '振込予定日は個別確認') if card_timing else _speed_text(service)
+         _cards = ''
+         for i, s in enumerate(_pool):
+             rv = build.eligible_review(s.get('entity_id', ''))
+             rv_t = f'運営事業体のGoogle口コミ ★{rv["rating"]}（{rv["count"]}件、所在地と一致した場所の集計で、全拠点の合計やサービス単体の評価ではありません。同じ事業体のサービスで共通）' if rv and rv.get('count') else '適格な口コミ集計なし'
+             feat = esc(_clean_public_text(s.get('features'))[:90])
++            if card_timing and s['id'] == 'S204':
++                feat = '取引先への振込予定日は申請時に確認してください。'
+             _cards += (f'<div class="rank-card"><div class="rank-head"><span class="rank-num">{i + 1}</span>'
+                        f'<h3>{_logo(s.get("entity_id"), "rank-logo")}<a href="../services/{s["id"].lower()}.html">{esc(s["name"])}</a></h3></div>'
+                        f'<p class="rank-ent">{esc(s["entity"])}</p>'
+                        f'<dl class="kv"><dt>費用</dt><dd>{_fee_cell(s)}</dd>'
+-                       f'<dt>期間</dt><dd>{_speed_text(s)}</dd>'
++                       f'<dt>{timing_label}</dt><dd>{cut_timing(s)}</dd>'
+                        f'<dt>金額</dt><dd>{amt_text(s["amt_lo"], s["amt_hi"], s)}</dd></dl>'
+                        + (f'<p>{feat}</p>' if feat else '')
+                        + (f'<p class="rank-meta">実績（公式の公表値）：{esc(s["results"])}</p>' if (s.get('results') or '').strip() else '')
+@@ -1983,12 +1991,14 @@
+             return '／'.join(out[:2]) if out else '条件は審査で決定'
+         _trows = ''.join(
+             f'<tr><td data-label="サービス"><a href="../services/{s["id"].lower()}.html">{esc(s["name"])}</a></td>'
+-            f'<td data-label="費用">{_fee_cell(s)}</td><td data-label="期間">{_speed_text(s)}</td>'
++            f'<td data-label="費用">{_fee_cell(s)}</td><td data-label="{timing_label}">{cut_timing(s)}</td>'
+             f'<td data-label="金額">{amt_text(s["amt_lo"], s["amt_hi"], s)}</td><td data-label="対象">{esc(s["target"]) or build.CONDITION_UNKNOWN}</td>'
+             f'<td data-label="気をつけたい点">{esc(_cau2(s))}</td></tr>' for s in _pool)
+         _cmp_table = (f'<h2 class="sec">{_clabel}の比較表</h2>'
+-                      f'<div class="tblwrap"><table class="responsive-table"><tr><th>サービス</th><th>費用</th><th>期間</th><th>金額</th><th>対象</th><th>気をつけたい点</th></tr>{_trows}</table></div>'
++                      f'<div class="tblwrap"><table class="responsive-table"><tr><th>サービス</th><th>費用</th><th>{timing_label}</th><th>金額</th><th>対象</th><th>気をつけたい点</th></tr>{_trows}</table></div>'
+                       f'<p class="note">条件は1つの数字にせず、各サービスのページで項目ごとに示しています。</p>')
++        if card_timing:
++            _cmp_table = _cmp_table.replace(_clabel + 'の比較表', '請求書カード払い4社の取引先への振込予定を比較', 1) + '<p class="note">振込条件の出典（12月17日確認）：<a href="https://media.ceres-inc.jp/news/2025/09/20250918.pdf#page=4">ラボルの公表資料</a>・<a href="https://support.dginvoice.jp/hc/ja/articles/8030427285647">DGFTの振込日指定</a>・<a href="https://app.shi-harai.com/faqs/6997df38a60ab0102796a10b/">支払い.comのお急ぎ振込</a>・<a href="https://support.invoy.jp/hc/ja/articles/8059193285145">INVOYの振込手続き</a>。</p>'
+         _cut_groups = build.fee_groups_for_services(_pool)
+         _cut_medians = _median_parts(_cut_groups)
+         _faq = list(_cc['faq']) + ([(f'{_clabel}の費用の相場はどれくらいですか？', f'この{len(_pool)}件では、{"、".join(_cut_medians)}です。対象の条件は、{build.MEDIAN_NOTE}。対象が5件未満の費用区分は中央値を出していません。実際の条件は申込み内容と審査で決まるため、相場は目安として見てください。')] if _cut_medians else [])
