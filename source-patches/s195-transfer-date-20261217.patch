@@ -1,0 +1,24 @@
+--- a/site/build_pages.py
++++ b/site/build_pages.py
+@@ -1309,6 +1309,10 @@
+ # ---------- service pages ----------
+ for s in services:
+     sid = s['id']
++    if sid == 'S195':
++        dgft_timing = '営業日18時59分（日本時間）までの申請は最短2営業日後、それ以外は3営業日後以降の振込日を選択できます。'
++        dgft_answer = dgft_timing + '取引先への振込予定日です。実際の着金は個別に確認してください。'
++        s = dict(s, speed=dgft_timing)
+     _is_general_svc = sid in _GENERAL_SERVICE_IDS
+     _g_svc = _general_service_copy(s, build.eligible_review(s.get('entity_id') or '')) if _is_general_svc else None
+     _display_name = _svc_display(s) if _is_general_svc else s['name']
+@@ -1516,6 +1520,10 @@
+                        f'<p>運営会社の{esc(s["entity"])}については、集計できた口コミはまだありません。</p>'
+                        '<p>当サイトは口コミの投稿を受け付けていないため、利用者の声の本文は掲載していません。評判を判断する材料として、このページの条件の内訳と、運営会社そのものの公表を確認してください。</p>'
+                        f'<p><a href="../companies/{s["entity_id"].lower()}.html">{esc(s["entity"])}の会社情報を見る</a></p>') if s.get('entity_id') else ''
++    if sid == 'S195':
++        features += '<p>' + dgft_answer + '</p>' + '<p>デビットカードでは、利用枠の仮押さえと正式な決済で一時的に二重に引き落とされる場合があります。残高に余裕を持ち、返金時期はカード会社に確認してください。</p><p><a href="https://support.dginvoice.jp/hc/ja/articles/8030427285647">DGFTの振込日指定</a>・<a href="https://support.dginvoice.jp/hc/ja/articles/8030343384335">デビットカード利用時の注意</a></p>'
++        _faq_pairs = [('取引先への振込日はいつから指定できますか', dgft_answer) if q == f'{_display_name}の期間はどれくらいですか' else (q, a) for q, a in _faq_pairs]
++        faq_html = '<h2>よくある質問</h2>' + ''.join(f'<h3>{esc(q)}</h3><p>{esc(a)}</p>' for q, a in _faq_pairs)
+     body = f"""
+ <p class="note"><a href="../index.html">トップ</a> ／ サービス ／ {esc(_display_name)}{_status_label(s)}</p>
+ <h1>{_logo(s.get('entity_id'))}{esc(_display_name)}</h1>
