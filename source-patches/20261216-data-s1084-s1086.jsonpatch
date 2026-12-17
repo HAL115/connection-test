@@ -1,0 +1,72 @@
+[
+  {
+    "op": "test",
+    "path": "/services/1083/id",
+    "value": "S1084"
+  },
+  {
+    "op": "test",
+    "path": "/services/1083/features",
+    "value": "ヒューマントラスト株式会社の法人専用の売掛債権担保ローン（HTファイナンス）です。ご相談金額は100万円から1億円で、実質年率は年8.00%から12.00%、返済期間は最長12か月です。売掛先への通知を行わない契約方式にも対応し、事務手数料は1.00%から3.00%です。"
+  },
+  {
+    "op": "replace",
+    "path": "/services/1083/features",
+    "value": "法人向け売掛債権担保融資。実質年率8～12％、事務手数料1～3％。登記費用・印紙代等の実費も確認。"
+  },
+  {
+    "op": "test",
+    "path": "/services/1083/form",
+    "value": ""
+  },
+  {
+    "op": "replace",
+    "path": "/services/1083/form",
+    "value": "法人"
+  },
+  {
+    "op": "test",
+    "path": "/services/1085/id",
+    "value": "S1086"
+  },
+  {
+    "op": "test",
+    "path": "/services/1085/target",
+    "value": "法人・個人事業主"
+  },
+  {
+    "op": "replace",
+    "path": "/services/1085/target",
+    "value": "営業地区内で会員資格のある法人・個人事業主。決算書提出と受発注双方のシステム登録が必要。"
+  },
+  {
+    "op": "test",
+    "path": "/services/1085/features",
+    "value": "西武信用金庫の「POファイナンス®（受発注債権担保融資）」です。Tranzax株式会社のPOファイナンスシステムを通じ、電子記録債権を活用して受発注の時点から債権を担保に資金調達できます。当金庫は2018年6月にTranzax株式会社と業務提携契約を締結し、2019年4月から取り扱っています。金利と金額は公式ページに公表がありません。"
+  },
+  {
+    "op": "replace",
+    "path": "/services/1085/features",
+    "value": "記録された受注金額の範囲で西武信用金庫が融資。金利は金庫所定、別途Tranzaxへの利用手数料は年率1.0％。公式概要は2022年1月現在。"
+  },
+  {
+    "op": "test",
+    "path": "/services/1085/source",
+    "value": "https://www.shinkin.co.jp/seibu/business/loan/"
+  },
+  {
+    "op": "replace",
+    "path": "/services/1085/source",
+    "value": "https://www.shinkin.co.jp/seibu/business/loan/po_finance.html"
+  },
+  {
+    "op": "test",
+    "path": "/services/1085/url",
+    "value": "https://www.shinkin.co.jp/seibu/business/loan/"
+  },
+  {
+    "op": "replace",
+    "path": "/services/1085/url",
+    "value": "https://www.shinkin.co.jp/seibu/business/loan/po_finance.html"
+  }
+]
