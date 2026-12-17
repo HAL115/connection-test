@@ -1,0 +1,62 @@
+[
+  {
+    "op": "test",
+    "path": "/services/178/id",
+    "value": "S179"
+  },
+  {
+    "op": "test",
+    "path": "/services/178/amt_lo",
+    "value": "1"
+  },
+  {
+    "op": "replace",
+    "path": "/services/178/amt_lo",
+    "value": ""
+  },
+  {
+    "op": "test",
+    "path": "/services/179/id",
+    "value": "S180"
+  },
+  {
+    "op": "test",
+    "path": "/services/179/amt_lo",
+    "value": "10000"
+  },
+  {
+    "op": "replace",
+    "path": "/services/179/amt_lo",
+    "value": ""
+  },
+  {
+    "op": "test",
+    "path": "/services/182/id",
+    "value": "S183"
+  },
+  {
+    "op": "test",
+    "path": "/services/182/amt_lo",
+    "value": "1"
+  },
+  {
+    "op": "replace",
+    "path": "/services/182/amt_lo",
+    "value": ""
+  },
+  {
+    "op": "test",
+    "path": "/services/1126/id",
+    "value": "S1127"
+  },
+  {
+    "op": "test",
+    "path": "/services/1126/amt_lo",
+    "value": "10000"
+  },
+  {
+    "op": "replace",
+    "path": "/services/1126/amt_lo",
+    "value": ""
+  }
+]
