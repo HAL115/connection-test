@@ -423,7 +423,7 @@ function updateResults(){
   var hits = DATA.filter(function(d){ return (d.name+' '+d.ent+' '+d.mid).toLowerCase().indexOf(v) >= 0 && sel.indexOf(d.id) < 0; });
   count.textContent = hits.length+'件一致（最大12件表示）';
   box.innerHTML = hits.slice(0,12).map(function(d){ return '<button class="tool-hit" data-add="'+d.id+'"><span>'+d.name+'<small>（'+d.ent+'／'+d.mid+'）</small></span><span class="tool-add">＋ 追加</span></button>'; }).join('') || '<p class="note">見つかりませんでした。</p>';
-  box.querySelectorAll('button').forEach(function(b){ b.disabled = sel.length >= 4; b.onclick = function(){ if (sel.length >= 4) return; sel.push(b.getAttribute('data-add')); q.value=''; box.innerHTML=''; render(); }; });
+  box.querySelectorAll('button').forEach(function(b){ b.disabled = sel.length >= 4; b.onclick = function(){ if (sel.length >= 4) return; sel.push(b.getAttribute('data-add')); q.value=''; box.innerHTML=''; render(); q.focus(); }; });
 }
 q.addEventListener('input', updateResults);
 document.getElementById('tclear').onclick = function(){ q.value=''; updateResults(); q.focus(); };
