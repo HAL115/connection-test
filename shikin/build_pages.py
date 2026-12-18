@@ -1357,7 +1357,9 @@ function render(){
   ROWS.forEach(function(r){ h += '<tr><th>'+r[0]+'</th>' + sel.map(function(id){ return '<td>'+byId(id)[r[1]]+'</td>'; }).join('') + '</tr>'; });
   h += '<tr><th>公式サイト</th>' + sel.map(function(id){ var d=byId(id); return '<td>'+(d.url?'<a href="'+d.url+'" rel="'+(d.aff?'sponsored nofollow noopener':'nofollow noopener')+'" target="_blank">公式サイトをチェック</a>':'―')+'</td>'; }).join('') + '</tr>';
   tbl.innerHTML = h;
-  chips.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ sel = sel.filter(function(x){ return x !== b.getAttribute('data-rm'); }); render(); }; });
+  chips.querySelectorAll('button').forEach(function(b){ var item = byId(b.getAttribute('data-rm'));
+    b.setAttribute('aria-label', item.name+'（'+item.ent+'）を比較から外す');
+    b.onclick = function(){ sel = sel.filter(function(x){ return x !== item.id; }); render(); q.focus(); }; });
 }
 var q = document.getElementById('tq');
 function updateResults(){
