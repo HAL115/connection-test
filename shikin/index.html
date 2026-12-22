@@ -988,6 +988,11 @@ h += '<div class="panel act-panel"><b>この順番で進めてください</b><o
 + (warns.length? '<p style="margin:12px 0 4px"><b>やってはいけないこと</b></p><ul class="why-list">' + warns.slice(0, 2).map(w => '<li>' + w + '</li>').join('') + '</ul>': '')
 + '</div>';
 }
+for(const t of order){
+if(!shownByTier[t]) continue;
+h += '<h3 style="margin:26px 0 12px">' + TIER_NAME[t] + '</h3>';
+for(const x of shownByTier[t]) h += cardHtml(x.m, x.isA);
+}
 h += '<div class="lead-panel" id="lead"><h3>診断結果を添えてMELSYへ相談する（無料）</h3>'
 + '<p>この画面から送信すると、合同会社MELSYに相談内容と診断結果の要約（期限・希望額・売掛先・決算の状態など）が送られます。会社名・担当者名・メールアドレスは必須、電話番号は任意です。融資の申込みや審査ではありません。診断結果を送らない場合は、診断を経由しない相談フォームをご利用ください。</p>'
 + '<form class="lead-form" action="https://docs.google.com/forms/d/e/1FAIpQLSf48qJWe-muxLveesTBzHgfHhrD5b7jgVHew2RjvRThgWtPuA/formResponse" method="POST" target="gform_sink" onsubmit="return submitLead()">'
@@ -999,11 +1004,6 @@ h += '<div class="lead-panel" id="lead"><h3>診断結果を添えてMELSYへ相�
 + '<div class="wide"><button class="btn btn-cta btn-hero" type="submit" style="width:100%">相談内容を送信してシートへ進む</button>'
 + '<p class="lead-note">送信操作の後にシートの表示画面へ進みます。シートの表示は相談の受付完了を示すものではありません。入力した連絡先は、シートの送付と資金調達に関する案内に使います。詳しくは<a href="privacy.html" style="color:#fff">プライバシーポリシー</a>をご覧ください。</p></div>'
 + '</form></div>';
-for(const t of order){
-if(!shownByTier[t]) continue;
-h += '<h3 style="margin:26px 0 12px">' + TIER_NAME[t] + '</h3>';
-for(const x of shownByTier[t]) h += cardHtml(x.m, x.isA);
-}
 h += '<div class="panel" style="margin:26px 0 20px"><b>まず用意する書類（複数社で使い回せます）</b>'
 + '<ul class="why-list">' + DOCS_COMMON.map(d => '<li>' + d + '</li>').join('') + '</ul>'
 + '<p class="note" style="margin:0">申し込み先ごとに違う書類をそろえ直す手間が、締切を逃す原因になります。共通分は先にそろえてください。現状シートにもこの一覧を載せます。</p></div>';
