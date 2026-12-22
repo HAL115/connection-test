@@ -668,11 +668,9 @@
   "checked": "2026-11-24"
  },
  "C111": {
-  "rating": 4.9,
-  "count": 39,
-  "place_name": "株式会社 Mentor Capital",
-  "address": "〒160-0004 東京都新宿区四谷４丁目３０−１３ クロスシー新宿御苑前ビル 4F",
-  "checked": "2026-11-24"
+  "unmatched": true,
+  "checked": "2026-12-22",
+  "note": "旧記録は別法人の地点名。対象法人に一致する口コミの集計は未確認。評価を除外。"
  },
  "C112": {
   "count": 0,
@@ -1448,11 +1446,9 @@
   "unmatched": true
  },
  "C241": {
-  "rating": 4.9,
-  "count": 39,
-  "place_name": "株式会社 Mentor Capital",
-  "address": "〒160-0004 東京都新宿区四谷４丁目３０−１３ クロスシー新宿御苑前ビル 4F",
-  "checked": "2026-11-24"
+  "unmatched": true,
+  "checked": "2026-12-22",
+  "note": "旧記録は別法人の地点名。対象法人に一致する口コミの集計は未確認。評価を除外。"
  },
  "C242": {
   "count": 0,
