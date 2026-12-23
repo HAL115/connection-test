@@ -409,3 +409,9 @@
 /articles/company-beatreding.html /companies/c002.html 301
 /articles/service-ququmo.html /services/s094.html 301
 /articles/compare-2sha.html /compare/%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B02%E7%A4%BE%E9%96%93.html 301
+/contact/ /about#contact 302
+/contact /about#contact 302
+/inquiry/ /about#contact 302
+/inquiry /about#contact 302
+/contact.html /about#contact 302
+/contact.php /about#contact 302
