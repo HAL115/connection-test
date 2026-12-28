@@ -1963,14 +1963,14 @@
     "name": "大阪支社"
    }
   ],
-  "business": "ファクタリング（買速）",
+  "business": "ファクタリング（買速公式会社表記：サンドボックス株式会社、契約名義・法人番号は個別確認）",
   "capital": "",
   "found": true,
-  "founded": "2019年11月",
+  "founded": "2022年7月（買速公式表記・法人の同一性未確認）",
   "license": "",
   "location": "東京都豊島区南池袋2-19-4 南池袋ビル6F",
   "rep": "小境 英輝",
-  "source": "https://kai-soku.jp/"
+  "source": "https://kai-soku.jp/company/"
  },
  "C125": {
   "branches": [],
@@ -2481,19 +2481,23 @@
   "found": true
  },
  "C231": {
-  "location": "東京都豊島区南池袋二丁目19番4号 南池袋ビル",
+  "location": "会社概要：八重洲本社・南池袋営業所／トップ：南池袋本社（所在地相違・個別確認）",
   "rep": "小境英輝",
-  "founded": "2022年7月",
+  "founded": "",
   "capital": "",
   "license": "",
   "branches": [
+   {
+    "name": "池袋営業所",
+    "area": "東京都豊島区"
+   },
    {
     "name": "大阪支社",
     "area": "大阪市淀川区"
    }
   ],
-  "business": "AIファクタリングサービス「SoKuMo」の運営（運営：サンドボックス株式会社）",
-  "source": "https://sokumo.jp/",
+  "business": "SoKuMo公式会社表記：サンドボックス株式会社（契約名義・法人番号は個別確認。設立年月日は公式表記に不整合があり未確認）",
+  "source": "https://sokumo.jp/company/",
   "found": true
  },
  "C028": {
