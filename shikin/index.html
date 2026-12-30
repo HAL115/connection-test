@@ -1197,6 +1197,8 @@ r.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () =>
 document.getElementById('check').scrollIntoView({behavior:'smooth'});
 }
 function gotoSearch(mid){
+for(const id of ['f-target','f-form']) document.getElementById(id).value = '';
+for(const id of ['f-online','f-score']) document.getElementById(id).checked = false;
 document.getElementById('f-method').value = mid;
 runSearch();
 document.getElementById('search').scrollIntoView({behavior:'smooth'});
