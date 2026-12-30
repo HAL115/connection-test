@@ -837,6 +837,7 @@ function m07Check(id){
 }
 function svcOf(mid){
  const rows = beforeM07Check(mid);
+ if(mid === 'M02') return rows.filter(s => s.id !== 'S436'); // 地域、規模、用途、滞納等は個別条件
  if(mid === 'M01') return rows.filter(s => s.id !== 'S034' && s.id !== 'S238' && s.id !== 'S243' && s.id !== 'S1053' && s.id !== 'S361'); // 通知・同行口座履歴・借入残高・極度（関連法人含む）は診断で確認していない
  if(mid === 'M16') return rows.filter(s => s.id !== 'S153' && s.id !== 'S160'); // S153専用条件、S160未譲渡・申込者・対象債権等は診断で確定できないため個別確認
  if(mid === 'M08') return rows.filter(s => s.id !== 'S043' && s.id !== 'S1076'); // 商品固有条件・実着金を診断で確認していない
@@ -992,6 +993,7 @@ h += '<p class="note">' + amtNote + '</p>';
 }
 if(m.id === 'M01' && ans.ent === 'corp' && ans.purpose === 'cash') h += '<div class="note" data-dayta-review><b>個別確認：事業性融資dayta</b> 借入条件の通知を受けた法人の運転資金のみ。通知の有無・審査を確認できないため、自動候補・件数・金額集計には含めません。<a href="services/s034.html">個別条件</a>。</div>';
 if(m.id === 'M07') h += m07Notes();
+if(m.id === 'M02' && beforeM07Check('M02').some(s=>s.id==='S436')) h += '<div class="note" data-ibaraki-review><b>個別確認：茨城県信用保証協会</b> 標準保証料率は年0.45〜1.90%の9区分。県内事業者の規模・業種・使途、税等の滞納、保証制度と金融機関の融資審査、希望額・実行日を確認。自動候補、件数・金額集計には含めません。<a href="services/s436.html">公式条件と申込順序</a>。</div>';
 if(m.id === 'M08' && ans.purpose === 'cash' && beforeM07Check('M08').some(s=>s.id==='S043')){
  if(ans.ent==='corp') h += '<div class="note" data-acom-review><b>対象外：アコム ビジネスサポートカードローン</b> 法人代表は対象外です。自動候補・金額集計には含めません。</div>';
  else if(ans.ent==='sole' && ans.age==='new') h += '<div class="note" data-acom-review><b>対象外：アコム ビジネスサポートカードローン</b> 業歴1年以上が必要です。自動候補・金額集計には含めません。</div>';
@@ -1033,7 +1035,7 @@ if(m.id === 'M06' && ans.sales && ans.sales!== 'down') h += '<p class="note">セ
 if(m.id === 'M16' && ans.tax && ans.tax!== 'none') h += '<p class="note">報酬債権の専門会社には、税金の滞納があっても審査に影響しないと案内する会社があります。条件は会社ごとに異なるため、見積もりで確認してください。</p>';
 if(m.id === 'M16') h += '<p class="note" data-s160-review><a href="services/s160.html">三菱UFJファクターの診療報酬早期受取</a>は、税金・社会保険料等の滞納がある場合は申込不可です。報酬債権の種類・既譲渡・申込者・個別買取額等を診断で確認できないため、候補数・上限額の集計から外し、手動で条件をご確認ください。</p>';
 for(const s of svcs.slice(0,3)){
-h += '<div class="svc"><div>' + (s.logo ? '<img class="logo-img card-logo" src="assets/logos/' + s.logo + '" alt="">' : '') + '<b><a href="services/' + s.id.toLowerCase() + '.html">' + s.name + '</a></b>（' + s.entity + '）<br>' + (s.fee_type || '費用') + ' ' + feeText(s) + (m.id === 'M24' ? '／' + (ans.purpose === 'payer' ? '取引先への振込日' : '販売側の受取日') + 'は個別確認' : '／公表目安 ' + (s.speed || '―')) + '／公表している金額 ' + (amountStatus(s) === 'check' ? '個別確認' : amtText(s)) + deadlineBadge(s) + (goBtn(s) ? '<br>' + goBtn(s) : '') + '</div>' + ((s.id==='S568'||s.id==='S513'||s.id==='S536'||s.id==='S328'||s.id==='S329'||s.id==='S122'||s.id==='S132'||s.id==='S1182'||s.id==='S1178'||s.id==='S034'||s.id==='S238'||s.id==='S098'||s.id==='S043'||s.id==='S160'||s.id==='S266'||s.id==='S502'||['S243','S1053','S1076','S361'].includes(s.id))?scoreBadge(s.score).replace('透明性 /5','旧観測 /5'):scoreBadge(s.score)) + '</div>';
+h += '<div class="svc"><div>' + (s.logo ? '<img class="logo-img card-logo" src="assets/logos/' + s.logo + '" alt="">' : '') + '<b><a href="services/' + s.id.toLowerCase() + '.html">' + s.name + '</a></b>（' + s.entity + '）<br>' + (s.fee_type || '費用') + ' ' + feeText(s) + (m.id === 'M24' ? '／' + (ans.purpose === 'payer' ? '取引先への振込日' : '販売側の受取日') + 'は個別確認' : '／公表目安 ' + (s.speed || '―')) + '／公表している金額 ' + (amountStatus(s) === 'check' ? '個別確認' : amtText(s)) + deadlineBadge(s) + (goBtn(s) ? '<br>' + goBtn(s) : '') + '</div>' + ((s.id==='S568'||s.id==='S513'||s.id==='S536'||s.id==='S328'||s.id==='S329'||s.id==='S122'||s.id==='S132'||s.id==='S1182'||s.id==='S1178'||s.id==='S034'||s.id==='S238'||s.id==='S098'||s.id==='S043'||s.id==='S160'||s.id==='S266'||s.id==='S502'||s.id==='S436'||['S243','S1053','S1076','S361'].includes(s.id))?scoreBadge(s.score).replace('透明性 /5','旧観測 /5'):scoreBadge(s.score)) + '</div>';
 }
 if(svcs.length) h += '<p class="note">金額は各社が公表している範囲で、調達できる金額の約束ではありません。費用の上限が「非公表」の会社は、見積もりで確認が必要です。</p>';
 h += '<div class="cta-row">';
@@ -1200,6 +1202,7 @@ runSearch();
 document.getElementById('search').scrollIntoView({behavior:'smooth'});
 }
 function feeText(s){
+ if(s.id === "S436") return "標準年0.45〜1.90%（9区分・適用は個別確認、融資利息別）";
 if(s.id === "S502") return "買取提示額85〜98%（額面との差2〜15%、諸費用・手取りは個別確認）";
 if(s.id==='S361') return '独立の金利なし（証書・カード別条件）';
 if(s.id==='S243'||s.id==='S1053') return '法人年5.15%〜14.9%、個人事業主年6.15%〜14.9%（変動・保証料込）';
@@ -1240,6 +1243,7 @@ function amtFmt(v){
   return Math.round(w * 10000).toLocaleString('ja-JP') + '円';
 }
 function amtText(s){
+ if(s.id === "S436") return "普通保証の最高限度2.8億円（融資額は別審査）";
 if(s.id === "S502") return "買取30万円から、翌日まで最大1億円の資金化案内（個別審査）";
 if(s.id==='S361') return '独立の借入枠なし（商品別条件を確認）';
 if(['S243','S1053','S1076'].includes(s.id)) return '50万円〜1,000万円（審査により決定）';
@@ -1272,7 +1276,7 @@ if(s.id === "S206") return "1件1万円以上／手数料込みのカード利�
 }
 function ringSVG(v, size){ size = size || 40; var r = (size - 6) / 2, c = 2 * Math.PI * r, off = c * (1 - v / 5), cx = size / 2; return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '"><circle cx="' + cx + '" cy="' + cx + '" r="' + r + '" fill="#fff" stroke="#D8E4DF" stroke-width="4"/><circle cx="' + cx + '" cy="' + cx + '" r="' + r + '" fill="none" stroke="#0E7C66" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cx + ')"/><text x="' + cx + '" y="' + (cx + size * 0.14) + '" text-anchor="middle" font-family="Jost" font-weight="700" font-size="' + (size * 0.34) + '" fill="#0B2E35">' + v + '</text></svg>'; }
 function scoreBadge(s){ const v = parseInt(s) || 0; return '<span class="ringwrap">' + ringSVG(v) + '<span class="ringcap">透明性 /5</span></span>'; }
-function goBtn(s){ if(s.id === "S502") return '<a class="svc-go sub" href="services/s502.html">クイックトラストの個別条件を確認</a>'; if(s.id==='S361') return '<a class="svc-go sub" href="services/s361.html">証書・カードと法人・個人別条件を確認</a>'; if(['S243','S1053','S1076'].includes(s.id)) return '<a class="svc-go sub" href="services/' + s.id.toLowerCase() + '.html">法人・個人別条件を確認</a>'; if(s.id === "S513") return '<a class="svc-go sub" href="services/s513.html">セカファクの個別条件を確認</a>'; if(s.id === 'S329') return '<a class="svc-go sub" href="services/s329.html">総合マネージメントサービスの個別条件を確認</a>';  if(s.id === 'S137' || s.id === 'S265') return '<a class="svc-go sub" href="services/' + s.id.toLowerCase() + '.html">契約名義・個別条件を確認</a>'; if(s.id==="S043") return '<a class="svc-go sub" href="services/s043.html">ビジネスサポートカードローンの個別条件を確認</a>'; if(s.id === 'S098') return '<a class="svc-go sub" href="services/s098.html">えんナビの個別条件を確認</a>'; if(s.id === "S536") return '<a class="svc-go sub" href="services/s536.html">マネーラインの個別条件を確認</a>'; if(s.id==="S568") return '<a class="svc-go sub" href="services/s568.html">SOL supportの個別条件を確認</a>'; if(s.id === 'S085') return '<a class="svc-go sub" href="services/s085.html">JTCの個別条件を確認</a>'; if(s.id === 'S533') return '<a class="svc-go sub" href="services/s533.html">ファクラボの個別条件を確認</a>'; if(AFF[s.id]) return '<a class="svc-go" href="' + AFF[s.id] + '" target="_blank" rel="sponsored nofollow noopener">公式サイトで申し込む</a><span class="prtag">広告</span>'; const u = s.url || EURL[s.id]; if(u) return '<a class="svc-go sub" href="' + u + '" target="_blank" rel="noopener">' + (s.id === 'S195' ? '公式サポートで利用条件を確認' : '公式サイトを見る') + '</a>'; return ''; }
+function goBtn(s){ if(s.id === "S436") return '<a class="svc-go sub" href="services/s436.html">保証条件・金融機関の申込順序を確認</a>';  if(s.id === "S502") return '<a class="svc-go sub" href="services/s502.html">クイックトラストの個別条件を確認</a>'; if(s.id==='S361') return '<a class="svc-go sub" href="services/s361.html">証書・カードと法人・個人別条件を確認</a>'; if(['S243','S1053','S1076'].includes(s.id)) return '<a class="svc-go sub" href="services/' + s.id.toLowerCase() + '.html">法人・個人別条件を確認</a>'; if(s.id === "S513") return '<a class="svc-go sub" href="services/s513.html">セカファクの個別条件を確認</a>'; if(s.id === 'S329') return '<a class="svc-go sub" href="services/s329.html">総合マネージメントサービスの個別条件を確認</a>';  if(s.id === 'S137' || s.id === 'S265') return '<a class="svc-go sub" href="services/' + s.id.toLowerCase() + '.html">契約名義・個別条件を確認</a>'; if(s.id==="S043") return '<a class="svc-go sub" href="services/s043.html">ビジネスサポートカードローンの個別条件を確認</a>'; if(s.id === 'S098') return '<a class="svc-go sub" href="services/s098.html">えんナビの個別条件を確認</a>'; if(s.id === "S536") return '<a class="svc-go sub" href="services/s536.html">マネーラインの個別条件を確認</a>'; if(s.id==="S568") return '<a class="svc-go sub" href="services/s568.html">SOL supportの個別条件を確認</a>'; if(s.id === 'S085') return '<a class="svc-go sub" href="services/s085.html">JTCの個別条件を確認</a>'; if(s.id === 'S533') return '<a class="svc-go sub" href="services/s533.html">ファクラボの個別条件を確認</a>'; if(AFF[s.id]) return '<a class="svc-go" href="' + AFF[s.id] + '" target="_blank" rel="sponsored nofollow noopener">公式サイトで申し込む</a><span class="prtag">広告</span>'; const u = s.url || EURL[s.id]; if(u) return '<a class="svc-go sub" href="' + u + '" target="_blank" rel="noopener">' + (s.id === 'S195' ? '公式サポートで利用条件を確認' : '公式サイトを見る') + '</a>'; return ''; }
 let lastRows = [], shownCount = 15;
 function clearServiceFilters(){
   for(const id of ['f-method','f-target','f-form']) document.getElementById(id).value = '';
@@ -1288,7 +1292,7 @@ function runSearch(){
   const form = document.getElementById('f-form').value;
   lastRows = SERVICES.filter(s =>
     (!mid || s.method === mid) &&
-    (!tgt || (s.target.includes(tgt) && !(tgt === '法人' && (s.id === 'S1064' || s.id === 'S043')) && !(tgt === '個人事業主' && (s.id === 'S034' || s.id === 'S238')))) &&
+    (!tgt || (s.id === 'S436' && ['法人','個人事業主'].includes(tgt)) || (s.target.includes(tgt) && !(tgt === '法人' && (s.id === 'S1064' || s.id === 'S043')) && !(tgt === '個人事業主' && (s.id === 'S034' || s.id === 'S238')))) &&
     (!online || s.online_complete) &&
     (!hi || (parseInt(s.score) || 0) >= 3) &&
     (!form || s.form === form || ((s.id === 'S328' || s.id === 'S329' || s.id === 'S137' || s.id === 'S265') && form === '自社買取・直接')));
@@ -1299,17 +1303,18 @@ function renderRows(){
   const isSandboxReview = s => s.id === 'S137' || s.id === 'S265';
   const isLabolCorpReview = s => s.id === 'S125' && document.getElementById('f-target').value === '法人';
   const labolCorpRows = lastRows.filter(isLabolCorpReview);
-  const ordinaryRows = lastRows.filter(s => !isSandboxReview(s) && s.id !== 'S329' && !isLabolCorpReview(s));
+  const ibarakiRows = lastRows.filter(s => s.id === 'S436');
+  const ordinaryRows = lastRows.filter(s => s.id !== 'S436' && !isSandboxReview(s) && s.id !== 'S329' && !isLabolCorpReview(s));
   const s329Rows = lastRows.filter(s => s.id === 'S329');
   const reviewRows = lastRows.filter(isSandboxReview);
-  const renderServiceCard = s => '<div class="svc-card"><div class="svc-top">' + ((isSandboxReview(s) || isLabolCorpReview(s) || s.id === 'S329' || ['S243','S1053','S1076','S361'].includes(s.id)) ? '<span class="chip">個別確認</span>' : '') + (s.logo ? '<img class="logo-img card-logo" src="assets/logos/' + s.logo + '" alt="">' : '') + '<b><a href="services/' + s.id.toLowerCase() + '.html">' + s.name + '</a></b>' + ((s.id==='S568'||s.id==='S513'||s.id==='S536'||s.id==='S328'||s.id==='S329'||s.id==='S137'||s.id==='S265'||s.id==='S122'||s.id==='S132'||s.id==='S1182'||s.id==='S1178'||s.id==='S034'||s.id==='S238'||s.id==='S098'||s.id==='S043'||s.id==='S160'||s.id==='S266'||s.id==='S502'||['S243','S1053','S1076','S361'].includes(s.id))?scoreBadge(s.score).replace('透明性 /5','旧観測 /5'):scoreBadge(s.score)) + '</div>'
+  const renderServiceCard = s => '<div class="svc-card"><div class="svc-top">' + ((isSandboxReview(s) || isLabolCorpReview(s) || s.id === 'S329' || s.id === 'S436' || ['S243','S1053','S1076','S361'].includes(s.id)) ? '<span class="chip">個別確認</span>' : '') + (s.logo ? '<img class="logo-img card-logo" src="assets/logos/' + s.logo + '" alt="">' : '') + '<b><a href="services/' + s.id.toLowerCase() + '.html">' + s.name + '</a></b>' + ((s.id==='S568'||s.id==='S513'||s.id==='S536'||s.id==='S328'||s.id==='S329'||s.id==='S137'||s.id==='S265'||s.id==='S122'||s.id==='S132'||s.id==='S1182'||s.id==='S1178'||s.id==='S034'||s.id==='S238'||s.id==='S098'||s.id==='S043'||s.id==='S160'||s.id==='S266'||s.id==='S502'||s.id==='S436'||['S243','S1053','S1076','S361'].includes(s.id))?scoreBadge(s.score).replace('透明性 /5','旧観測 /5'):scoreBadge(s.score)) + '</div>'
         + '<div class="svc-ent">' + s.entity + '｜' + (MNAMES[s.method] || s.method) + (s.form ? '｜' + s.form : '') + '</div>'
         + '<dl class="svc-kv"><div><dt>' + (s.fee_type || '費用') + '</dt><dd>' + feeText(s) + '</dd></div>'
         + '<div><dt>' + ((s.id === 'S195' || s.id === 'S204' || s.id === 'S206' || s.id === 'S1182' || s.id === 'S1178') ? '取引先への振込予定日' : (s.id === 'S043' || s.id === 'S329') ? '借入れ・着金の時期' : s.id === 'S1064' ? '借入れの時期' : ['S243','S1053','S1076','S361'].includes(s.id) ? '審査・借入時期（着金は別）' : s.id === 'S238' ? '審査・借入時期' : (s.id === 'S085' || s.id === 'S533' || s.id === 'S098' || s.id === 'S502' || isSandboxReview(s)) ? '審査・契約・着金' : '入金の速さ') + '</dt><dd>' + (s.speed || '―') + '</dd></div>'
         + '<div><dt>金額</dt><dd>' + amtText(s) + '</dd></div></dl>'
         + '<div>' + (s.target ? '<span class="chip">' + s.target + '</span>' : '') + (isSandboxReview(s) ? '<span class="chip">オンライン対応案内・完結は個別確認</span>' : (['S243','S1053','S1076'].includes(s.id) ? '<span class="chip">来店不要の案内・契約条件は個別確認</span>' : (s.online_complete ? '<span class="chip">オンライン完結</span>' : ''))) + (s.form === '仲介・紹介' ? '<span class="chip">仲介・紹介</span>' : '') + '</div>' + (isLabolCorpReview(s) ? '<p class="note">法人の現行費用・時期・書類・償還請求権・代表者保証は要確認</p><div class="svc-go-row"><a href="services/s125.html">法人の個別条件を確認</a></div>' : (goBtn(s) ? '<div class="svc-go-row">' + goBtn(s) + '</div>' : '')) + '</div>';
-  let h = '<p><b>' + ordinaryRows.length + '件</b>が該当します' + (reviewRows.length ? '／契約名義・条件の個別確認' + reviewRows.length + '件' : '') + (labolCorpRows.length ? '／法人条件の個別確認' + labolCorpRows.length + '件' : '') + (s329Rows.length ? '／担保・期限など個別確認' + s329Rows.length + '件（総合マネージメントサービス）' : '') + '</p>';
-  if(!ordinaryRows.length && !reviewRows.length && !s329Rows.length && !labolCorpRows.length) h += '<button type="button" class="btn btn-sub" onclick="clearServiceFilters()">絞り込み条件をすべて解除</button>';
+  let h = '<p><b>' + ordinaryRows.length + '件</b>が該当します' + (reviewRows.length ? '／契約名義・条件の個別確認' + reviewRows.length + '件' : '') + (labolCorpRows.length ? '／法人条件の個別確認' + labolCorpRows.length + '件' : '') + (s329Rows.length ? '／担保・期限など個別確認' + s329Rows.length + '件（総合マネージメントサービス）' : '') + (ibarakiRows.length ? '／保証条件の個別確認' + ibarakiRows.length + '件' : '') + '</p>';
+  if(!ordinaryRows.length && !reviewRows.length && !s329Rows.length && !labolCorpRows.length && !ibarakiRows.length) h += '<button type="button" class="btn btn-sub" onclick="clearServiceFilters()">絞り込み条件をすべて解除</button>';
   if(ordinaryRows.length){
     h += '<div class="svc-cards">' + ordinaryRows.slice(0, shownCount).map(renderServiceCard).join('') + '</div>';
     const rest = ordinaryRows.length - shownCount;
@@ -1324,6 +1329,7 @@ function renderRows(){
   if(s329Rows.length){
     h += '<section aria-label="担保・期限などの個別確認" data-s329-review-list><h3>個別確認が必要な商品（' + s329Rows.length + '件）</h3><p class="note">通常の該当件数とページ送りには含めません。担保・返済原資・契約条件と実着金日を個別に確認してください。</p><div class="svc-cards">' + s329Rows.map(renderServiceCard).join('') + '</div></section>';
   }
+  if(ibarakiRows.length) h += '<section aria-label="保証条件の個別確認" data-ibaraki-manual-list><h3>保証条件の個別確認（' + ibarakiRows.length + '件）</h3><p class="note">通常の該当件数・ページ送りには含めません。県内事業者の規模・業種・資金使途、税等の滞納、金融機関の融資審査と適用料率を確認してください。保証限度は調達額の確約ではありません。</p><div class="svc-cards">' + ibarakiRows.map(renderServiceCard).join('') + '</div></section>';
   document.getElementById('search-result').innerHTML = h;
 }
 function moreRows(){ shownCount += 15; renderRows(); }
